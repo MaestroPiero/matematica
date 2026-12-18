@@ -3718,6 +3718,16 @@
         </div>
         <button onclick="Quaderno.closeAlbum()" class="px-4 py-1.5 rounded-xl bg-amber-500 text-amber-950 font-black text-xs font-display">Chiudi</button>
       </div>
+      <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap shrink-0">
+        <span class="text-[11px] font-bold text-slate-500 font-display">🔄 Recupera / Salva Progressi:</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" id="btn-export-student-backup" onclick="Quaderno.exportStudentBackup()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-[11px] font-display transition">💾 Esporta Salvataggio (.json)</button>
+          <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-[11px] font-display transition">
+            📂 Ripristina Salvataggio
+            <input type="file" id="student-backup-file-input" accept=".json,application/json" class="hidden" onchange="Quaderno.importStudentBackup(event)">
+          </label>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -8968,6 +8978,9 @@
   var THEME_TW = "slate";
   var DEFAULT_ZOOM = 100;
   var ALBUM_STORAGE_KEY = 'quaderno_v3_album_medals';
+  var ALBUM_ALT_STORAGE_KEY = 'quaderno_v3_album_unlocked';
+  var STARS_STORAGE_KEY = 'quaderno_v3_total_stars';
+  var TIER_RANK = { bronze: 1, silver: 2, gold: 3 };
   var ARCADE_STRIPS_KEY = 'quaderno_v3_arcade_strips';
   var ARCADE_PLAYS_KEY = 'quaderno_v3_arcade_plays';
   var ARCADE_USER_PREF_KEY = 'quaderno_v3_arcade_user_enabled';
@@ -9143,21 +9156,159 @@
     if (!skipSave) { try { localStorage.setItem('quaderno_v3_user_zoom', String(currentZoom)); } catch(e){} }
   }
 
+  function escAlbumHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getChallengeSlot(ch) {
+    if (!ch) return 0;
+    var raw = (ch.albumSlot !== undefined && ch.albumSlot !== null && ch.albumSlot !== '') ? ch.albumSlot : ch.slot;
+    var n = parseInt(raw, 10);
+    return (!isNaN(n) && n > 0) ? n : 0;
+  }
+
+  function getSlotKey(slotNum) {
+    var n = parseInt(slotNum, 10);
+    return (!isNaN(n) && n > 0) ? ('slot_' + n) : '';
+  }
+
+  function pickBetterMedal(a, b) {
+    var ra = (a && TIER_RANK[a.tier]) ? TIER_RANK[a.tier] : 0;
+    var rb = (b && TIER_RANK[b.tier]) ? TIER_RANK[b.tier] : 0;
+    if (!ra && !rb) return null;
+    if (rb > ra) return b;
+    if (ra > rb) return a;
+    return ((parseInt(b && b.stars, 10) || 0) > (parseInt(a && a.stars, 10) || 0)) ? b : a;
+  }
+
+  function mergeMedalRecord(targetMap, key, rec) {
+    if (!targetMap || !key || !rec || !TIER_RANK[rec.tier]) return false;
+    var prev = targetMap[key];
+    var prevRank = (prev && TIER_RANK[prev.tier]) ? TIER_RANK[prev.tier] : 0;
+    var nextRank = TIER_RANK[rec.tier];
+    if (nextRank < prevRank) return false;
+    var merged = {
+      challengeId: rec.challengeId || (prev && prev.challengeId) || key,
+      slot: getChallengeSlot(rec) || getChallengeSlot(prev) || 0,
+      title: rec.title || (prev && prev.title) || ('Sfida ' + key),
+      tier: rec.tier,
+      code: rec.code || (prev && prev.code) || '',
+      date: rec.date || (prev && prev.date) || new Date().toLocaleDateString('it-IT'),
+      stars: Math.max(parseInt(rec.stars, 10) || 0, parseInt(prev && prev.stars, 10) || 0)
+    };
+    var img = rec.medalImg || (prev && prev.medalImg) || '';
+    if (img) merged.medalImg = img;
+    targetMap[key] = merged;
+    return true;
+  }
+
+  function getMedalForChallenge(ch) {
+    if (!ch) return null;
+    var byId = ch.id ? albumUnlocked[ch.id] : null;
+    var sKey = getSlotKey(getChallengeSlot(ch));
+    var bySlot = sKey ? albumUnlocked[sKey] : null;
+    return pickBetterMedal(byId, bySlot);
+  }
+
+  function saveTotalStars() {
+    try { localStorage.setItem(STARS_STORAGE_KEY, String(totalStars)); } catch(e){}
+  }
+
+  function stripAlbumImages(map, keepSlotOnly) {
+    var out = {};
+    Object.keys(map || {}).forEach(function(k) {
+      var v = map[k];
+      if (!v || typeof v !== 'object') return;
+      var copy = Object.assign({}, v);
+      if (!keepSlotOnly || !/^slot_[0-9]+$/.test(k)) delete copy.medalImg;
+      out[k] = copy;
+    });
+    return out;
+  }
+
   function loadEmbeddedData() {
     try { var c = document.getElementById('quaderno-challenges-data'); if (c) allChallenges = JSON.parse(c.textContent || '[]') || []; } catch(e){}
     try { var a = document.getElementById('quaderno-albums-data'); if (a) allAlbums = JSON.parse(a.textContent || '[]') || []; } catch(e){}
     if (!allAlbums.length) allAlbums = [{ id: 'ALB1', title: 'Album delle Medaglie', totalSlots: 15 }];
-    try { albumUnlocked = JSON.parse(localStorage.getItem(ALBUM_STORAGE_KEY) || '{}') || {}; } catch(e){ albumUnlocked = {}; }
+    albumUnlocked = {};
+    try {
+      var rawMain = JSON.parse(localStorage.getItem(ALBUM_STORAGE_KEY) || '{}') || {};
+      if (rawMain && typeof rawMain === 'object') {
+        Object.keys(rawMain).forEach(function(k){ mergeMedalRecord(albumUnlocked, k, rawMain[k]); });
+      }
+    } catch(e){ albumUnlocked = {}; }
+    try {
+      var rawAlt = JSON.parse(localStorage.getItem(ALBUM_ALT_STORAGE_KEY) || '{}') || {};
+      if (rawAlt && typeof rawAlt === 'object') {
+        Object.keys(rawAlt).forEach(function(k){ mergeMedalRecord(albumUnlocked, k, rawAlt[k]); });
+      }
+    } catch(e){}
+    var backfilled = false;
+    allChallenges.forEach(function(ch){
+      if (!ch || !ch.id) return;
+      var sKey = getSlotKey(getChallengeSlot(ch));
+      if (!sKey) return;
+      var best = getMedalForChallenge(ch);
+      if (best && TIER_RANK[best.tier]) {
+        if (!albumUnlocked[sKey] || TIER_RANK[best.tier] > (TIER_RANK[albumUnlocked[sKey].tier] || 0)) {
+          if (mergeMedalRecord(albumUnlocked, sKey, best)) backfilled = true;
+        }
+      }
+    });
+    if (backfilled) saveAlbumStorage();
+    try {
+      var savedStars = parseInt(localStorage.getItem(STARS_STORAGE_KEY) || '', 10);
+      if (!isNaN(savedStars) && savedStars > 0) {
+        totalStars = Math.max(totalStars, savedStars);
+        var sd = document.getElementById('session-score-display');
+        if (sd) sd.innerText = String(totalStars);
+      }
+    } catch(e){}
   }
 
-  function saveAlbumStorage() { try { localStorage.setItem(ALBUM_STORAGE_KEY, JSON.stringify(albumUnlocked)); } catch(e){} }
+  function saveAlbumStorage() {
+    var payload = '';
+    try {
+      payload = JSON.stringify(albumUnlocked);
+      localStorage.setItem(ALBUM_STORAGE_KEY, payload);
+    } catch(e) {
+      try {
+        payload = JSON.stringify(stripAlbumImages(albumUnlocked, true));
+        localStorage.setItem(ALBUM_STORAGE_KEY, payload);
+      } catch(e2) {
+        try {
+          payload = JSON.stringify(stripAlbumImages(albumUnlocked, false));
+          localStorage.setItem(ALBUM_STORAGE_KEY, payload);
+        } catch(e3){}
+      }
+    }
+    try {
+      localStorage.setItem(ALBUM_ALT_STORAGE_KEY, payload || JSON.stringify(albumUnlocked));
+    } catch(e4) {
+      try { localStorage.setItem(ALBUM_ALT_STORAGE_KEY, JSON.stringify(stripAlbumImages(albumUnlocked, false))); } catch(e5){}
+    }
+  }
 
-  function computeCanInstantKO(chId) {
-    return !!(chId && albumUnlocked[chId] && albumUnlocked[chId].tier === 'gold');
+  function computeCanInstantKO(chOrId) {
+    if (!chOrId) return false;
+    var u = null;
+    if (typeof chOrId === 'object') {
+      u = getMedalForChallenge(chOrId);
+    } else {
+      var chObj = allChallenges.find(function(c){ return c && c.id === chOrId; });
+      u = chObj ? getMedalForChallenge(chObj) : (albumUnlocked[chOrId] || null);
+    }
+    return !!(u && u.tier === 'gold');
   }
 
   function hasWonMedalInChallenge(ch) {
-    return !!(ch && albumUnlocked[ch.id] && ['bronze', 'silver', 'gold'].includes(albumUnlocked[ch.id].tier));
+    var u = getMedalForChallenge(ch);
+    return !!(u && TIER_RANK[u.tier]);
   }
 
   function getArcadeWarmupSteps(ch) {
@@ -9203,7 +9354,7 @@
     if (rule === 'off') return false;
     if (!getArcadeGameDef(ch)) return false;
     if (!hasWonMedalInChallenge(ch)) return false;
-    var u = albumUnlocked[ch.id] || null;
+    var u = getMedalForChallenge(ch);
     var tier = u ? u.tier : '';
     if (rule === 'sempre') return true;
     if (rule === 'dopo_bronzo') return tier === 'bronze' || tier === 'silver' || tier === 'gold';
@@ -9222,7 +9373,7 @@
 
   function getArcadeTargetStars(ch) {
     var arc = (ch && ch.arcade) || {};
-    var u = ch ? albumUnlocked[ch.id] : null;
+    var u = getMedalForChallenge(ch);
     if (u && u.tier === 'bronze') return Math.max(1, parseInt(arc.targetBronze, 10) || 20);
     return Math.max(1, parseInt(arc.targetGold, 10) || parseInt(ch && ch.goldStars, 10) || 30);
   }
@@ -9488,7 +9639,7 @@
     host.classList.remove('hidden');
 
     var target = getArcadeTargetStars(ch);
-    var ko = computeCanInstantKO(ch.id);
+    var ko = computeCanInstantKO(ch);
     arcadeState.active = true;
     arcadeState.game = game;
     arcadeState.gameId = ch.arcade.gameId;
@@ -9536,6 +9687,7 @@
           if (add <= 0) return;
           totalStars += add;
           chStars += add;
+          saveTotalStars();
           var d = document.getElementById('session-score-display'); if (d) d.innerText = String(totalStars);
           var b = parseInt(activeChallenge.bronzeStars, 10) || 15;
           var s = parseInt(activeChallenge.silverStars, 10) || 20;
@@ -9560,6 +9712,7 @@
             // Protezione ferrea: senza Oro gia' vinto, NESSUN K.O. istantaneo!
             totalStars += 2;
             chStars += 2;
+            saveTotalStars();
             var d = document.getElementById('session-score-display'); if (d) d.innerText = String(totalStars);
             updateArcadeHud();
             syncChallengeBanner();
@@ -9799,10 +9952,27 @@
   }
 
   function unlockMedal(ch, tier) {
+    if (!ch || !TIER_RANK[tier]) return '';
     var code = genMedalCode(ch.id, tier);
-    var rk = { bronze: 1, silver: 2, gold: 3 }, prev = albumUnlocked[ch.id];
-    if (!prev || rk[tier] >= rk[prev.tier]) {
-      albumUnlocked[ch.id] = { challengeId: ch.id, title: ch.title, tier: tier, code: code, date: new Date().toLocaleDateString('it-IT') };
+    var slotNum = getChallengeSlot(ch);
+    var slotKey = getSlotKey(slotNum);
+    var bestPrev = getMedalForChallenge(ch);
+    var prevRank = (bestPrev && TIER_RANK[bestPrev.tier]) ? TIER_RANK[bestPrev.tier] : 0;
+    var nextRank = TIER_RANK[tier] || 0;
+    if (nextRank >= prevRank) {
+      var img = (ch.medals && ch.medals[tier]) ? ch.medals[tier] : '';
+      var rec = {
+        challengeId: ch.id,
+        slot: slotNum,
+        title: ch.title || ('Sfida ' + (slotNum || ch.id)),
+        tier: tier,
+        code: code,
+        date: new Date().toLocaleDateString('it-IT'),
+        stars: typeof chStars === 'number' ? chStars : 0
+      };
+      if (img) rec.medalImg = img;
+      mergeMedalRecord(albumUnlocked, ch.id, rec);
+      if (slotKey) mergeMedalRecord(albumUnlocked, slotKey, rec);
       saveAlbumStorage();
       try { renderHome(); highlightNav(); } catch(e){}
     }
@@ -10291,6 +10461,7 @@
       if (activeChallenge && chStepLocked) return;
       var stepAmt = Math.max(1, parseInt(amt, 10) || 1);
       totalStars += stepAmt;
+      saveTotalStars();
       var d = document.getElementById('session-score-display'); if (d) d.innerText = String(totalStars);
       if (activeChallenge) {
         chStepLocked = true;
@@ -10664,21 +10835,50 @@
       var grid = document.getElementById('album-medals-grid');
       if (grid) {
         var html = '';
-        for (var i = 1; i <= (alb.totalSlots || 15); i++) {
-          var ch = allChallenges.find(function(c){ return (c.albumId || 'ALB1') === alb.id && parseInt(c.albumSlot, 10) === i; });
-          var u = ch ? albumUnlocked[ch.id] : null;
-          var tier = u ? u.tier : null;
-          var imgSrc = (ch && tier && ch.medals && ch.medals[tier]) ? ch.medals[tier] : '';
+        var shownSlots = {}, shownIds = {}, shownCodes = {};
+        function renderAlbumCardHtml(badgeLabel, cardTitle, tier, imgSrc, code, isActiveSlot) {
           var emoji = tier === 'gold' ? '🥇' : (tier === 'silver' ? '🥈' : (tier === 'bronze' ? '🥉' : '🔒'));
           var tierTxt = tier === 'gold' ? 'Oro' : (tier === 'silver' ? 'Argento' : (tier === 'bronze' ? 'Bronzo' : 'Da conquistare'));
-          var cardCls = tier ? 'border-amber-400 bg-amber-50/95 shadow-xs' : (ch ? 'border-amber-300 bg-amber-50/40' : 'border-dashed border-slate-300 bg-slate-50');
-          var visual = imgSrc ? '<img src="' + imgSrc + '" class="w-14 h-14 object-contain mx-auto my-0.5 rounded-xl" />' : '<div class="text-3xl my-0.5">' + (ch ? emoji : i) + '</div>';
-          html += '<div class="p-2.5 rounded-2xl border-2 ' + cardCls + ' text-center flex flex-col items-center justify-between gap-1 min-h-[112px] relative">' +
-            '<span class="absolute top-1.5 left-2 text-[10px] font-black text-slate-400 font-cifre">#' + i + '</span>' + visual +
-            '<span class="font-bold text-xs text-slate-900 font-display leading-tight">' + (ch ? ch.title : ('Sfida ' + i)) + '</span>' +
-            (ch ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (tier ? 'bg-amber-200 text-amber-950' : 'bg-slate-200 text-slate-600') + ' font-display">' + tierTxt + '</span>' : '') +
-            (u && u.code ? '<span class="text-[9px] text-slate-500 font-cifre">' + u.code + '</span>' : '') + '</div>';
+          var cardCls = tier ? 'border-amber-400 bg-amber-50/95 shadow-xs' : (isActiveSlot ? 'border-amber-300 bg-amber-50/40' : 'border-dashed border-slate-300 bg-slate-50');
+          var visual = imgSrc ? '<img src="' + escAlbumHtml(imgSrc) + '" class="w-14 h-14 object-contain mx-auto my-0.5 rounded-xl" />' : '<div class="text-3xl my-0.5">' + ((isActiveSlot || tier) ? emoji : escAlbumHtml(String(badgeLabel).replace(/^#/, ''))) + '</div>';
+          return '<div class="p-2.5 rounded-2xl border-2 ' + cardCls + ' text-center flex flex-col items-center justify-between gap-1 min-h-[112px] relative">' +
+            '<span class="absolute top-1.5 left-2 text-[10px] font-black text-slate-400 font-cifre">' + escAlbumHtml(badgeLabel) + '</span>' + visual +
+            '<span class="font-bold text-xs text-slate-900 font-display leading-tight">' + escAlbumHtml(cardTitle) + '</span>' +
+            ((isActiveSlot || tier) ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (tier ? 'bg-amber-200 text-amber-950' : 'bg-slate-200 text-slate-600') + ' font-display">' + tierTxt + '</span>' : '') +
+            (code ? '<span class="text-[9px] text-slate-500 font-cifre">' + escAlbumHtml(code) + '</span>' : '') + '</div>';
         }
+        for (var i = 1; i <= (alb.totalSlots || 15); i++) {
+          var ch = allChallenges.find(function(c){ return (c.albumId || 'ALB1') === alb.id && getChallengeSlot(c) === i; });
+          var slotKey = getSlotKey(i);
+          var u = ch ? getMedalForChallenge(ch) : (albumUnlocked[slotKey] || null);
+          var tier = (u && TIER_RANK[u.tier]) ? u.tier : null;
+          var imgSrc = (ch && tier && ch.medals && ch.medals[tier]) ? ch.medals[tier] : ((u && u.medalImg) ? u.medalImg : '');
+          var cardTitle = ch ? ch.title : ((u && u.title) ? u.title : ('Sfida ' + i));
+          if (u && tier) {
+            shownSlots[i] = true;
+            if (ch && ch.id) shownIds[ch.id] = true;
+            if (u.challengeId) shownIds[u.challengeId] = true;
+            if (u.code) shownCodes[u.code] = true;
+          }
+          html += renderAlbumCardHtml('#' + i, cardTitle, tier, imgSrc, u && u.code, !!ch);
+        }
+        var extraMap = {};
+        Object.keys(albumUnlocked || {}).forEach(function(k) {
+          var entry = albumUnlocked[k];
+          if (!entry || !TIER_RANK[entry.tier]) return;
+          var mSlot = /^slot_([0-9]+)$/.exec(k);
+          var entrySlot = mSlot ? (parseInt(mSlot[1], 10) || 0) : getChallengeSlot(entry);
+          if (entrySlot > 0 && shownSlots[entrySlot]) return;
+          if (shownIds[k] || (entry.challengeId && shownIds[entry.challengeId]) || (entry.code && shownCodes[entry.code])) return;
+          var dedupKey = entrySlot > 0 ? ('slot_' + entrySlot) : (entry.challengeId || k);
+          mergeMedalRecord(extraMap, dedupKey, entry);
+        });
+        Object.keys(extraMap).forEach(function(dk) {
+          var ex = extraMap[dk];
+          var exSlot = getChallengeSlot(ex);
+          var badge = exSlot > 0 ? ('#' + exSlot) : '📜 Storico';
+          html += renderAlbumCardHtml(badge, ex.title || 'Sfida passata', ex.tier, ex.medalImg || '', ex.code || '', false);
+        });
         grid.innerHTML = html;
       }
       var inp = document.getElementById('album-redeem-input'); if (inp) inp.value = '';
@@ -10725,8 +10925,118 @@
       if (!parsed) return Quaderno.toast('Codice non valido!');
       var ch = allChallenges.find(function(c){ return String(c.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8) === parsed.challengeId; });
       var tid = ch ? ch.id : parsed.challengeId;
-      albumUnlocked[tid] = { challengeId: tid, title: ch ? ch.title : ('Sfida ' + parsed.challengeId), tier: parsed.tierKey, code: parsed.code, date: new Date().toLocaleDateString('it-IT') };
+      var slotNum = ch ? getChallengeSlot(ch) : 0;
+      var slotKey = getSlotKey(slotNum);
+      var img = (ch && ch.medals && ch.medals[parsed.tierKey]) ? ch.medals[parsed.tierKey] : '';
+      var rec = {
+        challengeId: tid,
+        slot: slotNum,
+        title: ch ? ch.title : ('Sfida ' + parsed.challengeId),
+        tier: parsed.tierKey,
+        code: parsed.code,
+        date: new Date().toLocaleDateString('it-IT'),
+        stars: 0
+      };
+      if (img) rec.medalImg = img;
+      var okId = mergeMedalRecord(albumUnlocked, tid, rec);
+      var okSlot = slotKey ? mergeMedalRecord(albumUnlocked, slotKey, rec) : false;
+      if (!okId && !okSlot) {
+        return Quaderno.toast('Hai già una medaglia migliore in questa sfida! 🏅');
+      }
       saveAlbumStorage(); renderHome(); highlightNav(); Quaderno.openAlbum(); Quaderno.toast('Medaglia aggiunta all’Album! 🏅');
+    },
+    exportStudentBackup: function(){
+      var nome = '';
+      var plays = {};
+      try { nome = localStorage.getItem('mat_alunno_nome') || ''; } catch(e){}
+      try { plays = JSON.parse(localStorage.getItem(ARCADE_PLAYS_KEY) || '{}') || {}; } catch(e){ plays = {}; }
+      var payload = {
+        format: 'quaderno_student_backup_v1',
+        exportedAt: new Date().toISOString(),
+        studentName: nome,
+        totalStars: totalStars,
+        albumUnlocked: albumUnlocked,
+        arcadeStrips: getAllAlbumStrips(),
+        arcadePlays: plays,
+        arcadeUserEnabled: !!arcadeState.userEnabled
+      };
+      var safeName = (nome || 'alunno').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      var dateTag = new Date().toISOString().slice(0, 10);
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Quaderno_Salvataggio_' + safeName + '_' + dateTag + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1000);
+      Quaderno.toast('Salvataggio esportato! 💾');
+    },
+    importStudentBackup: function(ev){
+      var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        try {
+          var data = JSON.parse(String(reader.result || '{}'));
+          if (!data || typeof data !== 'object' || (!data.albumUnlocked && typeof data.totalStars !== 'number' && !Array.isArray(data.arcadeStrips))) {
+            Quaderno.toast('File di salvataggio non valido!');
+            return;
+          }
+          if (data.albumUnlocked && typeof data.albumUnlocked === 'object') {
+            Object.keys(data.albumUnlocked).forEach(function(k) {
+              mergeMedalRecord(albumUnlocked, k, data.albumUnlocked[k]);
+            });
+            allChallenges.forEach(function(ch) {
+              if (!ch || !ch.id) return;
+              var sKey = getSlotKey(getChallengeSlot(ch));
+              var best = getMedalForChallenge(ch);
+              if (sKey && best) mergeMedalRecord(albumUnlocked, sKey, best);
+            });
+            saveAlbumStorage();
+          }
+          if (typeof data.totalStars === 'number' && !isNaN(data.totalStars) && data.totalStars > 0) {
+            totalStars = Math.max(totalStars, Math.round(data.totalStars));
+            saveTotalStars();
+            var sd = document.getElementById('session-score-display');
+            if (sd) sd.innerText = String(totalStars);
+          }
+          if (Array.isArray(data.arcadeStrips) && data.arcadeStrips.length) {
+            var curStrips = getAllAlbumStrips();
+            var byStripId = {};
+            var mergedStrips = [];
+            curStrips.concat(data.arcadeStrips).forEach(function(st) {
+              if (!st || !st.id || byStripId[st.id]) return;
+              byStripId[st.id] = true;
+              mergedStrips.push(st);
+            });
+            try { localStorage.setItem(ARCADE_STRIPS_KEY, JSON.stringify(mergedStrips.slice(0, 16))); } catch(e){}
+          }
+          if (data.arcadePlays && typeof data.arcadePlays === 'object') {
+            var curPlays = {};
+            try { curPlays = JSON.parse(localStorage.getItem(ARCADE_PLAYS_KEY) || '{}') || {}; } catch(e){ curPlays = {}; }
+            Object.keys(data.arcadePlays).forEach(function(pk) {
+              var v = parseInt(data.arcadePlays[pk], 10) || 0;
+              curPlays[pk] = Math.max(parseInt(curPlays[pk], 10) || 0, v);
+            });
+            try { localStorage.setItem(ARCADE_PLAYS_KEY, JSON.stringify(curPlays)); } catch(e){}
+          }
+          if (typeof data.studentName === 'string' && data.studentName.trim()) {
+            try { localStorage.setItem('mat_alunno_nome', data.studentName.trim()); } catch(e){}
+          }
+          if (typeof data.arcadeUserEnabled === 'boolean') {
+            arcadeState.userEnabled = data.arcadeUserEnabled;
+            saveArcadeUserPref();
+          }
+          renderHome(); highlightNav(); Quaderno.openAlbum();
+          Quaderno.toast('Progressi ripristinati! 🏅');
+        } catch(err) {
+          Quaderno.toast('File di salvataggio non valido!');
+        }
+      };
+      reader.readAsText(f, 'UTF-8');
+      if (ev && ev.target) ev.target.value = '';
     },
     openMedaglia: function(opts){
       curDiploma = opts || { title: "Medaglia d'Oro", subtitle: "Traguardo raggiunto!", scoreText: "", code: "", imgData: "" };
