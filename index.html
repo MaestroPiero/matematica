@@ -193,35 +193,41 @@
 
     .teo3div-cap-arc {
       height: 11px;
-      border-top: 3px solid #dc2626;
-      border-left: 2px solid #dc2626;
-      border-right: 2px solid #dc2626;
-      border-top-left-radius: 9999px;
-      border-top-right-radius: 9999px;
-      margin: 0 2px 2px 2px;
+      border-top: 3px solid #2563eb;
+      border-left: 2.5px solid #2563eb;
+      border-right: 2.5px solid #2563eb;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      margin: 0 2px -2px 2px;
     }
-    .teo3div-col-cell-w { --teo3div-cell: 1.55rem; }
+    .teo3div-col-cell-w { --teo3div-cell: 1.45rem; }
     @media (min-width: 640px) {
-      .teo3div-col-cell-w { --teo3div-cell: 2.05rem; }
+      .teo3div-col-cell-w { --teo3div-cell: 1.95rem; }
     }
 
     @keyframes teo3divPop {
-      0% { transform: scale(0.55); opacity: 0.15; }
-      65% { transform: scale(1.12); opacity: 1; }
+      0% { transform: scale(0.65); opacity: 0.2; }
+      65% { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .teo3div-pop { animation: teo3divPop 0.38s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+    .teo3div-pop { animation: teo3divPop 0.36s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+
+    @keyframes teo3divSlideRight {
+      0% { transform: translateX(-20px); opacity: 0.3; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .teo3div-slide-right { animation: teo3divSlideRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     @keyframes teo3divPulseGlow {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.8), 0 0 12px rgba(245, 158, 11, 0.45); }
-      50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.95), 0 0 18px rgba(245, 158, 11, 0.65); }
+      0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.8), 0 0 10px rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.95), 0 0 16px rgba(245, 158, 11, 0.65); }
     }
     .teo3div-sync-glow {
       background-color: #fef08a !important;
       color: #991b1b !important;
       border-color: #d97706 !important;
-      border-radius: 0.6rem;
-      transform: scale(1.04);
+      border-radius: 0.5rem;
+      transform: scale(1.06);
       animation: teo3divPulseGlow 1.15s ease-in-out infinite;
       transition: transform 0.22s ease, background-color 0.22s ease;
     }
@@ -231,142 +237,124 @@
       border-color: #10b981 !important;
       color: #065f46 !important;
       font-weight: 900 !important;
-      box-shadow: 0 0 0 2px #34d399;
-      transform: scale(1.03);
+      transform: scale(1.04);
     }
     .teo3div-tbl-reject {
       background-color: #ffe4e6 !important;
-      border-color: #fb7185 !important;
+      border-color: #f43f5e !important;
       color: #9f1239 !important;
       text-decoration: line-through;
     }
 
-    /* Animazioni fluide per Ripartizione e Contenenza (SVG) */
-    .teo3div-candy {
-      transition: transform 0.72s cubic-bezier(0.34, 1.28, 0.64, 1), opacity 0.35s ease;
-    }
-    @keyframes teo3divBasketBounce {
-      0%, 100% { transform: scale(1); }
-      45% { transform: scale(1.06); }
-    }
-    .teo3div-basket-bounce {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: teo3divBasketBounce 0.42s ease;
-    }
-
-    /* Animazioni lente e graduali per Blocchi Base 10 (:10, :100, x10, x100) */
-    .teo3div-b10-slot {
-      transition: all 0.75s cubic-bezier(0.25, 0.9, 0.35, 1);
-    }
-    @keyframes teo3divB10SplitPrep {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-      55% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45); }
-      100% { transform: scale(0.95); opacity: 0.45; box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
-    }
-    .teo3div-b10-splitting {
-      animation: teo3divB10SplitPrep 0.95s ease-in-out forwards;
-    }
-    .teo3div-b10-piece {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.65s ease, opacity 0.65s ease, filter 0.45s ease;
-    }
-    .teo3div-b10-crossed {
-      filter: grayscale(0.75) opacity(0.55);
-      transform: scale(0.92);
-    }
-    .teo3div-b10-crossed::after {
-      content: '✕';
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #dc2626;
-      font-weight: 900;
-      font-size: 16px;
-      text-shadow: 0 0 3px #fff, 0 0 3px #fff;
-      pointer-events: none;
-    }
-    .teo3div-b10-vanish {
-      opacity: 0 !important;
-      transform: scale(0.15) !important;
-    }
-    @keyframes teo3divB10AppearGradual {
-      0% { transform: scale(0.15) translateY(-6px); opacity: 0; }
-      65% { transform: scale(1.1) translateY(0); opacity: 1; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
-    .teo3div-b10-appear {
-      animation: teo3divB10AppearGradual 0.8s cubic-bezier(0.25, 1.15, 0.45, 1) both;
-    }
-    .teo3div-b10-gathering {
-      transform: scale(0.84) !important;
-      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.45) !important;
-      filter: brightness(1.08);
-    }
-    .teo3div-b10-gathering .teo3div-b10-piece {
-      transform: scale(0.88);
-    }
-    @keyframes teo3divB10MergeGradual {
-      0% { transform: scale(0.55); opacity: 0.3; filter: brightness(1.35); }
-      60% { transform: scale(1.12); opacity: 1; filter: brightness(1.08); }
-      100% { transform: scale(1); opacity: 1; filter: brightness(1); }
-    }
-    .teo3div-b10-merge {
-      animation: teo3divB10MergeGradual 1.05s cubic-bezier(0.22, 1.2, 0.36, 1) both;
-    }
-
-    /* Anteprima Stampa A4 per raccoglitore ad anelli */
+    /* Anteprima Stampa A4 per raccoglitore ad anelli — Overlay Fixed Indipendente */
     body.teo3div-print-preview {
-      background: #e2e8f0 !important;
+      overflow: hidden !important;
+      height: 100dvh !important;
+      background: #cbd5e1 !important;
+    }
+    body.teo3div-print-preview .q-no-print,
+    body.teo3div-print-preview #teo3div-vista-bar,
+    body.teo3div-print-preview .foglio-quadretti > header,
+    body.teo3div-print-preview #quaderno-mobile-bottom-nav,
+    body.teo3div-print-preview #quaderno-desktop-tabs,
+    body.teo3div-print-preview #arcade-bg-layer,
+    body.teo3div-print-preview #arcade-hud-bar,
+    body.teo3div-print-preview #arcade-mobile-next-btn {
+      display: none !important;
+    }
+    body.teo3div-print-preview .q-print-only {
+      display: block !important;
+    }
+    body.teo3div-print-preview .teo3div-preview-bar,
+    body.teo3div-print-preview #teo3div-preview-bar {
+      display: flex !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: 52px !important;
+      z-index: 999999 !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: 0 12px !important;
+      box-sizing: border-box !important;
+    }
+    body.teo3div-print-preview main,
+    body.teo3div-print-preview #quaderno-main-container {
+      position: fixed !important;
+      inset: 0 !important;
+      top: 52px !important;
+      width: auto !important;
       height: auto !important;
-      min-height: 100dvh;
       overflow-y: auto !important;
-    }
-    body.teo3div-print-preview .foglio-quadretti {
-      background: #e2e8f0 !important;
-      background-image: none !important;
-      height: auto !important;
-      overflow: visible !important;
-    }
-    body.teo3div-print-preview main {
-      overflow: visible !important;
-      padding: 1rem 0.5rem 2.5rem 0.5rem !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      background: #cbd5e1 !important;
+      z-index: 999990 !important;
+      padding: 16px !important;
+      margin: 0 !important;
+      display: block !important;
     }
     body.teo3div-print-preview .q-v3-zoom-target {
       zoom: 1 !important;
       transform: none !important;
+      display: block !important;
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
-    body.teo3div-print-preview .q-no-print { display: none !important; }
-    body.teo3div-print-preview .q-print-only { display: block !important; }
-    body.teo3div-print-preview .teo3div-preview-bar { display: flex !important; position: sticky; top: 0; }
     body.teo3div-print-preview .teo3div-card {
+      width: 210mm !important;
+      min-width: 210mm !important;
       max-width: 210mm !important;
+      min-height: 297mm !important;
+      margin: 0 auto 24px auto !important;
       background: #ffffff !important;
-      border: 1.5px solid #cbd5e1 !important;
-      border-radius: 0.5rem !important;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18) !important;
       padding: 14mm 14mm 14mm 24mm !important;
-      position: relative;
+      position: relative !important;
+      box-sizing: border-box !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 2px !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
-    @media (max-width: 639px) {
-      body.teo3div-print-preview .teo3div-card {
-        padding: 12px 12px 12px 26px !important;
-      }
+    body.teo3div-print-preview .teo3div-binder-holes {
+      display: block !important;
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      bottom: auto !important;
+      width: 24mm !important;
+      height: 297mm !important;
+      pointer-events: none !important;
     }
-    body.teo3div-print-preview .teo3div-binder-holes { display: flex !important; }
+    body.teo3div-print-preview .teo3div-binder-holes > span {
+      position: absolute !important;
+      left: 12mm !important;
+      transform: translate(-50%, -50%) !important;
+      width: 6mm !important;
+      height: 6mm !important;
+      border-radius: 9999px !important;
+      border: 1.5px solid #94a3b8 !important;
+      background: #cbd5e1 !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.25) !important;
+    }
+    body.teo3div-print-preview .teo3div-binder-holes > span:nth-child(1) { top: 60mm !important; }
+    body.teo3div-print-preview .teo3div-binder-holes > span:nth-child(2) { top: 148.5mm !important; }
+    body.teo3div-print-preview .teo3div-binder-holes > span:nth-child(3) { top: 237mm !important; }
 
     @page {
       size: A4 portrait;
       margin: 12mm 14mm 12mm 22mm;
     }
     @media print {
-      html, body {
+      html,
+      body,
+      body.teo3div-print-preview {
         height: auto !important;
+        min-height: 0 !important;
         overflow: visible !important;
         background: #ffffff !important;
       }
@@ -374,29 +362,69 @@
         background-image: none !important;
         background: #ffffff !important;
         height: auto !important;
+        min-height: 0 !important;
         overflow: visible !important;
+        box-shadow: none !important;
       }
-      main {
+      main,
+      #quaderno-main-container,
+      body.teo3div-print-preview main,
+      body.teo3div-print-preview #quaderno-main-container {
+        position: static !important;
+        inset: auto !important;
+        top: auto !important;
         overflow: visible !important;
         padding: 0 !important;
+        margin: 0 !important;
         display: block !important;
+        height: auto !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        z-index: auto !important;
       }
       .q-v3-zoom-target {
         zoom: 1 !important;
         transform: none !important;
-      }
-      .q-no-print,
-      .teo3div-preview-bar,
-      .teo3div-binder-holes { display: none !important; }
-      .q-print-only { display: block !important; }
-      .teo3div-card {
+        display: block !important;
+        width: 100% !important;
         max-width: 100% !important;
+      }
+      .no-print,
+      .q-no-print,
+      #teo3div-vista-bar,
+      .teo3div-preview-bar,
+      #teo3div-preview-bar,
+      body.teo3div-print-preview .teo3div-preview-bar,
+      body.teo3div-print-preview #teo3div-preview-bar,
+      .teo3div-binder-holes,
+      body.teo3div-print-preview .teo3div-binder-holes,
+      .foglio-quadretti > header,
+      #quaderno-mobile-bottom-nav,
+      #quaderno-desktop-tabs,
+      #arcade-bg-layer,
+      #arcade-hud-bar,
+      #arcade-mobile-next-btn {
+        display: none !important;
+      }
+      .q-print-only {
+        display: block !important;
+      }
+      .teo3div-card,
+      body.teo3div-print-preview .teo3div-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
         border: none !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
         background: #ffffff !important;
         padding: 0 !important;
       }
-      .teo3div-section {
+      .teo3div-section,
+      [data-a4-block],
+      .q-a4-block {
         break-inside: avoid;
         page-break-inside: avoid;
         box-shadow: none !important;
@@ -1328,15 +1356,15 @@
           </div>
         </div>
       </section>
-      <section data-schedule-windows="[{&quot;from&quot;:&quot;&quot;,&quot;to&quot;:&quot;&quot;}]" data-visibility-mode="visible" data-card-key="teo3_divisione_significati_colonna" data-card-title="La Divisione" data-card-type="teoria" data-config-schema="[{&quot;key&quot;:&quot;allowCustomInputs&quot;,&quot;label&quot;:&quot;Permetti di cambiare numeri&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;default&quot;:true},{&quot;key&quot;:&quot;showVisualAids&quot;,&quot;label&quot;:&quot;Mostra etichette e tabellina di aiuto&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;default&quot;:true},{&quot;key&quot;:&quot;autoStepPauseMs&quot;,&quot;label&quot;:&quot;Velocità animazione automatica&quot;,&quot;type&quot;:&quot;select&quot;,&quot;options&quot;:[{&quot;value&quot;:450,&quot;label&quot;:&quot;Veloce (0,45 s)&quot;},{&quot;value&quot;:750,&quot;label&quot;:&quot;Normale (0,75 s)&quot;},{&quot;value&quot;:1300,&quot;label&quot;:&quot;Lenta (1,3 s)&quot;}],&quot;default&quot;:750},{&quot;key&quot;:&quot;showMiniCheck&quot;,&quot;label&quot;:&quot;Mostra sezione Mini-Check&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;default&quot;:true}]" data-card-config="{&quot;allowCustomInputs&quot;:true,&quot;showVisualAids&quot;:true,&quot;autoStepPauseMs&quot;:&quot;750&quot;,&quot;showMiniCheck&quot;:true}" class="q-v3-zoom-target w-full flex flex-col items-center justify-start py-1 relative hidden">
+      <section data-visibility-mode="visible" data-card-key="teo3_divisione_significati_colonna" data-card-title="La Divisione" data-card-type="teoria" data-config-schema="[{&quot;key&quot;:&quot;allowCustomInputs&quot;,&quot;label&quot;:&quot;Permetti di cambiare numeri&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;default&quot;:true},{&quot;key&quot;:&quot;showVisualAids&quot;,&quot;label&quot;:&quot;Mostra etichette e tabellina di aiuto&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;default&quot;:true},{&quot;key&quot;:&quot;autoStepPauseMs&quot;,&quot;label&quot;:&quot;Velocità animazione automatica&quot;,&quot;type&quot;:&quot;select&quot;,&quot;options&quot;:[{&quot;value&quot;:550,&quot;label&quot;:&quot;Veloce (0,55 s)&quot;},{&quot;value&quot;:900,&quot;label&quot;:&quot;Normale (0,9 s)&quot;},{&quot;value&quot;:1400,&quot;label&quot;:&quot;Lenta (1,4 s)&quot;}],&quot;default&quot;:900},{&quot;key&quot;:&quot;showMiniCheck&quot;,&quot;label&quot;:&quot;Mostra sezione Mini-Check&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;default&quot;:true}]" data-card-config="{&quot;allowCustomInputs&quot;:true,&quot;showVisualAids&quot;:true,&quot;autoStepPauseMs&quot;:&quot;900&quot;,&quot;showMiniCheck&quot;:true}" class="q-v3-zoom-target w-full flex flex-col items-center justify-start py-1 relative hidden">
 
         <div class="teo3div-card w-full max-w-3xl bg-[#fbfbf6]/90 backdrop-blur-[1px] rounded-3xl p-3 sm:p-5 border-2 border-slate-400/80 shadow-xl flex flex-col gap-4 relative">
 
           <!-- Fori raccoglitore -->
-          <div class="teo3div-binder-holes hidden flex-col justify-between items-center absolute left-2.5 top-14 bottom-14 pointer-events-none">
-            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 bg-slate-200/80"></span>
-            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 bg-slate-200/80"></span>
-            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 bg-slate-200/80"></span>
+          <div class="teo3div-binder-holes hidden pointer-events-none">
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
 
           <!-- Intestazione Stampa A4 -->
@@ -1355,7 +1383,7 @@
             <div class="flex flex-col">
               <span class="q-no-print text-[11px] font-black uppercase tracking-wider text-slate-700 font-display">Teoria • Classe 3ª</span>
               <h1 class="text-xl sm:text-3xl font-bold text-slate-900 font-calligrafico tracking-wide leading-tight">
-                La Divisione: Significati, Proprietà, Resto e Colonna
+                La Divisione: Ripartizione, Contenenza, Resto e Colonna
               </h1>
             </div>
             <div class="q-no-print flex items-center flex-wrap gap-1.5">
@@ -1368,124 +1396,29 @@
             </div>
           </div>
 
-          <!-- Barra salto rapido (5 sezioni) -->
-          <nav class="q-no-print w-full grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-white/80 p-1.5 rounded-2xl border border-slate-200">
-            <button type="button" onclick="teo3divJumpTo('teo3div-sec-1')" class="py-1 px-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-950 font-bold text-xs font-display border border-slate-200 truncate">1. Esplora</button>
-            <button type="button" onclick="teo3divJumpTo('teo3div-sec-2')" class="py-1 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 font-bold text-xs font-display border border-indigo-200 truncate">2. Teoria</button>
-            <button type="button" onclick="teo3divJumpTo('teo3div-sec-3')" class="py-1 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold text-xs font-display border border-emerald-200 truncate">3. In Colonna</button>
+          <!-- Barra salto rapido -->
+          <nav class="q-no-print w-full grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-white/80 p-1.5 rounded-2xl border border-slate-200">
+            <button type="button" onclick="teo3divJumpTo('teo3div-sec-1')" class="py-1 px-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-950 font-bold text-xs font-display border border-slate-200 truncate">1. Esplora significati</button>
+            <button type="button" onclick="teo3divJumpTo('teo3div-sec-2')" class="py-1 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-xs font-display border border-amber-200 truncate">2. Regola d’Oro</button>
+            <button type="button" onclick="teo3divJumpTo('teo3div-sec-3')" class="py-1 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold text-xs font-display border border-emerald-200 truncate">3. Esempio in colonna</button>
             <button type="button" onclick="teo3divJumpTo('teo3div-sec-4')" class="py-1 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-950 font-bold text-xs font-display border border-purple-200 truncate">4. Mini-Check</button>
-            <button type="button" onclick="teo3divJumpTo('teo3div-sec-5')" class="py-1 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-xs font-display border border-amber-200 truncate col-span-2 sm:col-span-1">5. Regola d’Oro</button>
           </nav>
 
           <!-- =============================================================== -->
-          <!-- SEZIONE 1: ESPLORAZIONE VISIVA INTERATTIVA (ANIMAZIONI REALI)   -->
+          <!-- SEZIONE 1: ESPLORAZIONE VISIVA INTERATTIVA                      -->
           <!-- =============================================================== -->
           <article id="teo3div-sec-1" class="teo3div-section w-full bg-white/95 rounded-2xl border-2 border-slate-300 p-3 sm:p-4 flex flex-col gap-3 shadow-xs">
             <h2 class="text-base sm:text-lg font-black text-slate-950 font-display">
-              1. Esplorazione Visiva: Ripartizione, Contenenza e ÷10 / ÷100 / ÷1.000
+              1. Esplorazione Visiva: Ripartizione, Contenenza, Resto e ÷10 / ÷100 / ÷1.000
             </h2>
 
             <div class="q-no-print grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-              <button type="button" onclick="teo3divSelectLab('ripart')" id="teo3div-lab-btn-ripart" class="py-1.5 px-2 rounded-xl bg-slate-600 text-white font-black text-xs font-display text-center shadow-xs">🧺 Ripartizione (distribuisco)</button>
-              <button type="button" onclick="teo3divSelectLab('conten')" id="teo3div-lab-btn-conten" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs font-display text-center">🛍️ Contenenza (faccio gruppi)</button>
-              <button type="button" onclick="teo3divSelectLab('p10')" id="teo3div-lab-btn-p10" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs font-display text-center">🧱 ÷10, ÷100, ×10 &amp; Invar.</button>
+              <button type="button" onclick="teo3divSelectLab('ripart')" id="teo3div-lab-btn-ripart" class="py-1.5 px-2 rounded-xl bg-slate-600 text-white font-black text-xs font-display text-center">Ripartizione (distribuisco)</button>
+              <button type="button" onclick="teo3divSelectLab('conten')" id="teo3div-lab-btn-conten" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs font-display text-center">Contenenza (faccio gruppi)</button>
+              <button type="button" onclick="teo3divSelectLab('p10')" id="teo3div-lab-btn-p10" class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs font-display text-center">÷10, ÷100, ÷1.000 &amp; Invar.</button>
             </div>
 
-            <!-- SUB-STAGE A: RIPARTIZIONE / CONTENENZA (SVG FLUIDO + INPUT LIBERI) -->
-            <div id="teo3div-lab-sig-wrap" class="q-no-print w-full flex flex-col items-center gap-2.5">
-              <div class="w-full bg-slate-50 rounded-2xl border border-slate-200 p-2.5 flex items-center justify-between flex-wrap gap-2 text-xs font-display font-bold text-slate-700">
-                <div class="flex items-center flex-wrap gap-1.5">
-                  <label for="teo3div-sig-tot">Caramelle:</label>
-                  <input id="teo3div-sig-tot" type="number" min="4" max="20" value="14" class="teo3div-input w-14 px-1.5 py-0.5 rounded-lg border-2 border-rose-300 bg-white text-center font-cifre font-black" onkeydown="if(event.key==='Enter') teo3divSigApplyParams()">
-                  <label id="teo3div-sig-div-lbl" for="teo3div-sig-div">Cestini:</label>
-                  <input id="teo3div-sig-div" type="number" min="2" max="5" value="3" class="teo3div-input w-14 px-1.5 py-0.5 rounded-lg border-2 border-slate-300 bg-white text-center font-cifre font-black" onkeydown="if(event.key==='Enter') teo3divSigApplyParams()">
-                  <button type="button" onclick="teo3divSigApplyParams()" class="px-2.5 py-1 rounded-lg bg-slate-600 hover:bg-slate-500 text-white font-black text-xs">Applica</button>
-                </div>
-                <div class="flex items-center gap-1 text-[11px] font-cifre">
-                  <button type="button" onclick="teo3divSigSetPreset(14,3)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300">14 : 3</button>
-                  <button type="button" onclick="teo3divSigSetPreset(12,4)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300">12 : 4</button>
-                  <button type="button" onclick="teo3divSigSetPreset(15,4)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300">15 : 4</button>
-                  <button type="button" onclick="teo3divSigSetPreset(18,5)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300">18 : 5</button>
-                </div>
-              </div>
-
-              <div data-keep-color="true" class="teo3div-box w-full bg-white rounded-2xl border-2 border-blue-200 shadow-inner p-2 sm:p-3 flex flex-col items-center gap-2">
-                <svg id="teo3div-sig-svg" viewBox="0 0 560 270" class="w-full max-w-[560px] h-auto select-none"></svg>
-                <div id="teo3div-sig-formula" class="text-base sm:text-lg font-cifre font-black text-slate-900 text-center"></div>
-              </div>
-
-              <div class="w-full bg-slate-50/75 rounded-2xl border border-slate-300 p-2.5 flex flex-col gap-2">
-                <div id="teo3div-sig-caption" class="w-full min-h-[2.6rem] flex items-center justify-center text-center text-xs sm:text-sm font-leggibile font-semibold text-slate-900 bg-white rounded-xl border border-slate-200 px-3 py-1.5"></div>
-                <div class="flex items-center justify-center flex-wrap gap-2">
-                  <button type="button" id="teo3div-sig-btn-step" onclick="teo3divSigNextStep()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white font-black text-xs font-display shadow-xs active:scale-95 transition">
-                    Distribuisci giro 1 ➔
-                  </button>
-                  <button type="button" id="teo3div-sig-btn-auto" onclick="teo3divSigToggleAuto()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-45 text-white font-black text-xs font-display shadow-xs active:scale-95 transition">
-                    ▶ Automatico
-                  </button>
-                  <button type="button" onclick="teo3divSigReset(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-600 hover:bg-slate-500 text-white font-black text-xs font-display shadow-xs active:scale-95 transition">
-                    Rivedi ↺
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- SUB-STAGE B: BLOCCHI BASE 10 (:10, :100, :1.000 / ×10, ×100) + INVARIANTIVA -->
-            <div id="teo3div-lab-b10-wrap" class="q-no-print hidden w-full flex flex-col items-center gap-2.5">
-              <div class="w-full bg-slate-50 rounded-2xl border border-slate-200 p-2.5 flex flex-col gap-2 text-xs font-display font-bold text-slate-700">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                  <div class="flex items-center flex-wrap gap-1.5">
-                    <label for="teo3div-b10-inp">Numero:</label>
-                    <input id="teo3div-b10-inp" type="number" min="1" max="9999" value="800" class="teo3div-input w-24 px-2 py-1 rounded-xl border-2 border-teal-400 bg-white text-center font-cifre font-black text-sm text-slate-900" onkeydown="if(event.key==='Enter') teo3divB10ApplyInput()">
-                    <button type="button" onclick="teo3divB10ApplyInput()" class="px-3 py-1 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-black text-xs font-display shadow-xs active:scale-95 transition">Applica</button>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-slate-500">Valore attuale:</span>
-                    <span id="teo3div-b10-val-badge" class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white font-cifre font-black text-sm">800</span>
-                  </div>
-                </div>
-                <div class="flex items-center flex-wrap gap-1.5">
-                  <span class="text-[11px] text-slate-500">Esempi rapidi:</span>
-                  <button type="button" onclick="teo3divB10SetValue(800)" class="px-2.5 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 font-cifre font-black">800</button>
-                  <button type="button" onclick="teo3divB10SetValue(240)" class="px-2.5 py-0.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-950 font-cifre font-black">240</button>
-                  <button type="button" onclick="teo3divB10SetValue(3000)" class="px-2.5 py-0.5 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-300 text-purple-950 font-cifre font-black">3.000</button>
-                  <button type="button" onclick="teo3divB10SetValue(1200)" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-950 font-cifre font-black">1.200</button>
-                  <button type="button" onclick="teo3divB10SetValue(60)" class="px-2.5 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-950 font-cifre font-black">60</button>
-                </div>
-              </div>
-              <div id="teo3div-b10-error" class="hidden w-full px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold font-display text-center"></div>
-
-              <div data-keep-color="true" class="teo3div-box w-full bg-white rounded-2xl border-2 border-teal-300 shadow-inner p-3 flex flex-col items-center gap-2.5 min-h-[200px]">
-                <div id="teo3div-b10-header" class="text-xs sm:text-sm font-black font-display text-teal-950 text-center"></div>
-                <div id="teo3div-b10-grid" class="w-full flex flex-wrap items-center justify-center gap-2 min-h-[110px]"></div>
-                <div id="teo3div-b10-caption" class="w-full min-h-[2.6rem] flex items-center justify-center text-center text-xs sm:text-sm font-leggibile font-semibold text-slate-900 bg-teal-50/70 rounded-xl border border-teal-200 px-3 py-1.5"></div>
-              </div>
-
-              <div class="w-full bg-slate-50 rounded-2xl border border-slate-200 p-2.5 flex flex-col gap-2">
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button type="button" id="teo3div-b10-btn-div10" onclick="teo3divB10RunOp('div', 1)" class="py-1.5 px-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-35 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm font-cifre shadow-xs active:scale-95 transition">÷ 10</button>
-                  <button type="button" id="teo3div-b10-btn-div100" onclick="teo3divB10RunOp('div', 2)" class="py-1.5 px-2 rounded-xl bg-rose-700 hover:bg-rose-600 disabled:opacity-35 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm font-cifre shadow-xs active:scale-95 transition">÷ 100</button>
-                  <button type="button" id="teo3div-b10-btn-div1000" onclick="teo3divB10RunOp('div', 3)" class="py-1.5 px-2 rounded-xl bg-rose-800 hover:bg-rose-700 disabled:opacity-35 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm font-cifre shadow-xs active:scale-95 transition">÷ 1.000</button>
-                </div>
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button type="button" id="teo3div-b10-btn-mul10" onclick="teo3divB10RunOp('mul', 1)" class="py-1.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-35 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm font-cifre shadow-xs active:scale-95 transition">× 10</button>
-                  <button type="button" id="teo3div-b10-btn-mul100" onclick="teo3divB10RunOp('mul', 2)" class="py-1.5 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 disabled:opacity-35 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm font-cifre shadow-xs active:scale-95 transition">× 100</button>
-                  <button type="button" id="teo3div-b10-btn-mul1000" onclick="teo3divB10RunOp('mul', 3)" class="py-1.5 px-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 disabled:opacity-35 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm font-cifre shadow-xs active:scale-95 transition">× 1.000</button>
-                </div>
-              </div>
-
-              <!-- Mini-box interattivo Proprietà Invariantiva -->
-              <div class="w-full bg-amber-50/75 rounded-xl border border-amber-300 p-2.5 flex flex-col items-center gap-1.5">
-                <div id="teo3div-inv-label" class="text-xs sm:text-sm font-leggibile text-slate-800 text-center">
-                  <strong>Proprietà invariantiva:</strong> <span class="font-cifre font-black text-indigo-900">18 : 6 = 3</span>
-                </div>
-                <div class="flex items-center flex-wrap justify-center gap-1.5 text-[11px] font-display font-bold">
-                  <button type="button" onclick="teo3divSetInv(0.5)" id="teo3div-inv-btn-half" class="px-2.5 py-1 rounded-lg border bg-white text-amber-950 border-amber-300 hover:bg-amber-100">Dividi entrambi : 2 (9 : 3)</button>
-                  <button type="button" onclick="teo3divSetInv(2)" id="teo3div-inv-btn-dbl" class="px-2.5 py-1 rounded-lg border bg-white text-amber-950 border-amber-300 hover:bg-amber-100">Moltiplica entrambi × 2 (36 : 12)</button>
-                  <button type="button" onclick="teo3divSetInv(1)" class="px-2 py-1 rounded-lg border bg-slate-100 text-slate-700 border-slate-300">Partenza ↺</button>
-                </div>
-              </div>
-            </div>
+            <div id="teo3div-lab-stage" class="q-no-print teo3div-box w-full bg-slate-50 rounded-2xl border border-slate-200 p-3 flex flex-col items-center gap-2.5"></div>
 
             <!-- Riassunto visivo stampabile A4 -->
             <div class="q-print-only">
@@ -1497,196 +1430,50 @@
                   <strong>Contenenza:</strong> formo sacchetti da <span class="font-cifre">4</span> con <span class="font-cifre">14</span> caramelle: <span class="font-cifre">3</span> sacchetti, resto <span class="font-cifre">2</span>.
                 </div>
                 <div class="border border-slate-300 rounded-lg p-2 bg-white">
-                  <strong>÷10, ÷100, ÷1.000:</strong> <span class="font-cifre">800 ÷ 10 = 80 • 800 ÷ 100 = 8 • 3.000 ÷ 1.000 = 3</span>.
+                  <strong>÷10, ÷100, ÷1.000:</strong> <span class="font-cifre">3.500 ÷ 10 = 350 • 2.400 ÷ 100 = 24 • 4.000 ÷ 1.000 = 4</span>.
                 </div>
               </div>
             </div>
           </article>
 
           <!-- =============================================================== -->
-          <!-- SEZIONE 2: SCHEDA TEORICA COMPLETA (OPERAZIONE E PROPRIETÀ)     -->
+          <!-- SEZIONE 2: LA REGOLA D'ORO                                      -->
           <!-- =============================================================== -->
-          <article id="teo3div-sec-2" data-a4-block="formalizzazione" class="teo3div-section w-full bg-white/95 rounded-2xl border-2 border-indigo-300 p-3.5 sm:p-5 flex flex-col gap-4 shadow-xs">
-            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-indigo-100 pb-2">
-              <h2 class="text-base sm:text-lg font-black text-indigo-950 font-display">
-                2. La Teoria: Che cos’è la Divisione e quali sono le sue Proprietà
+          <article id="teo3div-sec-2" class="teo3div-section w-full bg-amber-50/90 rounded-2xl border-2 border-amber-400 p-3 sm:p-4 flex flex-col gap-2.5 shadow-xs">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h2 class="text-base sm:text-lg font-black text-amber-950 font-display">
+                2. La Regola d’Oro
               </h2>
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-[11px] font-black font-display">📘 Scheda del Libro</span>
+              <button type="button" onclick="teo3divSpeakRule()" id="teo3div-rule-voice-btn" class="q-no-print px-2.5 py-1 rounded-xl bg-amber-200 hover:bg-amber-300 border border-amber-500 text-amber-950 text-xs font-black font-display active:scale-95 transition">
+                🔊 Ascolta la regola
+              </button>
             </div>
 
-            <!-- 2.1 CHE COS'È + DOPPIA ANIMA CON DISEGNI SVG -->
-            <div class="space-y-2.5">
-              <p class="text-xs sm:text-sm font-leggibile text-slate-800">
-                La <strong>divisione</strong> (simbolo <strong class="font-cifre text-slate-700 text-base">:</strong> oppure <strong class="font-cifre text-slate-700 text-base">÷</strong>) è l’operazione che serve per dividere una quantità in <strong>parti uguali</strong>. Ha una <strong>doppia anima</strong>, cioè risponde a due situazioni diverse:
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Box Ripartizione -->
-                <div class="teo3div-box rounded-2xl border-2 border-slate-200 bg-slate-50/45 p-3 flex flex-col gap-2">
-                  <div class="flex items-center justify-between">
-                    <span class="font-black text-sm text-slate-950 font-display">🧺 1. Ripartizione (Distribuisco)</span>
-                    <span class="font-cifre font-black text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-900">12 : 3 = 4</span>
-                  </div>
-                  <p class="text-xs font-leggibile text-slate-700 leading-snug">
-                    Conosco il <strong>numero dei contenitori</strong> (3 cestini) e distribuisco gli oggetti uno alla volta per scoprire <strong>quanti ne vanno in ciascuno</strong>.
-                  </p>
-                  <svg viewBox="0 0 260 66" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-1">
-                    <g fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8">
-                      <rect x="10" y="10" width="72" height="46" rx="10"></rect>
-                      <rect x="94" y="10" width="72" height="46" rx="10"></rect>
-                      <rect x="178" y="10" width="72" height="46" rx="10"></rect>
-                    </g>
-                    <g fill="#f43f5e">
-                      <circle cx="30" cy="27" r="5"></circle><circle cx="46" cy="27" r="5"></circle><circle cx="62" cy="27" r="5"></circle><circle cx="46" cy="42" r="5"></circle>
-                      <circle cx="114" cy="27" r="5"></circle><circle cx="130" cy="27" r="5"></circle><circle cx="146" cy="27" r="5"></circle><circle cx="130" cy="42" r="5"></circle>
-                      <circle cx="198" cy="27" r="5"></circle><circle cx="214" cy="27" r="5"></circle><circle cx="230" cy="27" r="5"></circle><circle cx="214" cy="42" r="5"></circle>
-                    </g>
-                    <g font-family="Fredoka, sans-serif" font-size="9" font-weight="800" fill="#1e3a8a" text-anchor="middle">
-                      <text x="46" y="63">4 per cestino</text>
-                      <text x="130" y="63">4 per cestino</text>
-                      <text x="214" y="63">4 per cestino</text>
-                    </g>
-                  </svg>
-                </div>
-
-                <!-- Box Contenenza -->
-                <div class="teo3div-box rounded-2xl border-2 border-emerald-200 bg-emerald-50/45 p-3 flex flex-col gap-2">
-                  <div class="flex items-center justify-between">
-                    <span class="font-black text-sm text-emerald-950 font-display">🛍️ 2. Contenenza (Raggruppo)</span>
-                    <span class="font-cifre font-black text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">12 : 4 = 3</span>
-                  </div>
-                  <p class="text-xs font-leggibile text-slate-700 leading-snug">
-                    Conosco <strong>quanti oggetti vanno in ogni gruppo</strong> (sacchetti da 4) e formo i gruppi per scoprire <strong>quanti sacchetti ottengo</strong>.
-                  </p>
-                  <svg viewBox="0 0 260 66" class="w-full h-auto bg-white rounded-xl border border-emerald-200 p-1">
-                    <g fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 2">
-                      <rect x="10" y="10" width="72" height="46" rx="18"></rect>
-                      <rect x="94" y="10" width="72" height="46" rx="18"></rect>
-                      <rect x="178" y="10" width="72" height="46" rx="18"></rect>
-                    </g>
-                    <g fill="#10b981">
-                      <circle cx="30" cy="27" r="5"></circle><circle cx="46" cy="27" r="5"></circle><circle cx="62" cy="27" r="5"></circle><circle cx="46" cy="42" r="5"></circle>
-                      <circle cx="114" cy="27" r="5"></circle><circle cx="130" cy="27" r="5"></circle><circle cx="146" cy="27" r="5"></circle><circle cx="130" cy="42" r="5"></circle>
-                      <circle cx="198" cy="27" r="5"></circle><circle cx="214" cy="27" r="5"></circle><circle cx="230" cy="27" r="5"></circle><circle cx="214" cy="42" r="5"></circle>
-                    </g>
-                    <g font-family="Fredoka, sans-serif" font-size="9" font-weight="800" fill="#065f46" text-anchor="middle">
-                      <text x="46" y="63">Gruppo 1 (da 4)</text>
-                      <text x="130" y="63">Gruppo 2 (da 4)</text>
-                      <text x="214" y="63">Gruppo 3 (da 4)</text>
-                    </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2.2 I TERMINI DELLA DIVISIONE + RESTO (SCHEMA GRAFICO) -->
-            <div class="teo3div-box rounded-2xl border-2 border-slate-200 bg-slate-50/75 p-3 space-y-2">
-              <div class="font-black text-sm text-slate-900 font-display">🏷️ I Termini della Divisione e la Regola del Resto</div>
-              <div data-keep-color="true" class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 py-2 bg-white rounded-xl border border-slate-200 px-2">
-                <div class="flex flex-col items-center">
-                  <span class="text-xl sm:text-2xl font-cifre font-black text-blue-700">26</span>
-                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-display">Dividendo</span>
-                </div>
-                <span class="text-xl font-black text-slate-500 pb-4">:</span>
-                <div class="flex flex-col items-center">
-                  <span class="text-xl sm:text-2xl font-cifre font-black text-rose-700">6</span>
-                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-900 font-display">Divisore</span>
-                </div>
-                <span class="text-xl font-black text-slate-500 pb-4">=</span>
-                <div class="flex flex-col items-center">
-                  <span class="text-xl sm:text-2xl font-cifre font-black text-emerald-700">4</span>
-                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-display">Quoziente</span>
-                </div>
-                <div class="flex flex-col items-center pl-2 border-l-2 border-dashed border-slate-200">
-                  <span class="text-xl sm:text-2xl font-cifre font-black text-amber-700">resto 2</span>
-                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-display">Avanzo (&lt; 6)</span>
-                </div>
-              </div>
-              <div class="text-xs font-leggibile text-slate-700 space-y-1">
-                <p>• Quando il resto è <strong>0</strong> la divisione si dice <strong>esatta</strong> e il risultato si può chiamare <strong>quoto</strong> (es. <span class="font-cifre font-bold">24 : 6 = 4</span>). Quando c’è un avanzo si chiama <strong>quoziente</strong>.</p>
-                <p>• <strong>Condizione del resto:</strong> il resto deve essere <strong>sempre più piccolo del divisore</strong> (<span class="font-cifre font-bold">resto &lt; divisore</span>). Se fosse uguale o maggiore potremmo fare un altro gruppo!</p>
-              </div>
-            </div>
-
-            <!-- 2.3 OPERAZIONE INVERSA + PROPRIETÀ INVARIANTIVA -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Operazione Inversa e Prova -->
-              <div class="teo3div-box rounded-2xl border-2 border-purple-200 bg-purple-50/45 p-3 flex flex-col gap-2">
-                <div class="font-black text-sm text-purple-950 font-display">🔄 Operazione Inversa e Prova</div>
-                <p class="text-xs font-leggibile text-slate-700 leading-snug">
-                  La divisione è l’<strong>operazione inversa della moltiplicazione</strong>: quello che la moltiplicazione unisce, la divisione separa.
-                </p>
-                <svg viewBox="0 0 240 72" class="w-full h-auto bg-white rounded-xl border border-purple-200 p-1">
-                  <rect x="16" y="24" width="52" height="26" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"></rect>
-                  <text x="42" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="900" fill="#4c1d95">24</text>
-                  <rect x="172" y="24" width="52" height="26" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8"></rect>
-                  <text x="198" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="900" fill="#065f46">4</text>
-                  <path d="M 70 24 Q 120 2 170 24" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#teo3arrR)"></path>
-                  <text x="120" y="13" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="900" fill="#b91c1c">: 6</text>
-                  <path d="M 170 50 Q 120 70 70 50" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#teo3arrB)"></path>
-                  <text x="120" y="68" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="900" fill="#1d4ed8">× 6</text>
-                  <defs>
-                    <marker id="teo3arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"></path></marker>
-                    <marker id="teo3arrB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"></path></marker>
-                  </defs>
-                </svg>
-                <div class="text-xs font-cifre font-bold text-purple-950 bg-white rounded-lg border border-purple-200 px-2 py-1 text-center">
-                  Prova: (Quoziente × Divisore) + Resto = Dividendo<br>
-                  <span class="text-emerald-700">Es. (43 × 6) + 4 = 258 + 4 = 262 ✓</span>
-                </div>
-              </div>
-
-              <!-- Proprietà Invariantiva -->
-              <div class="teo3div-box rounded-2xl border-2 border-amber-300 bg-amber-50/45 p-3 flex flex-col gap-2">
-                <div class="font-black text-sm text-amber-950 font-display">⚖️ La Proprietà Invariantiva</div>
-                <p class="text-xs font-leggibile text-slate-700 leading-snug">
-                  Se <strong>moltiplichi o dividi</strong> sia il dividendo sia il divisore per lo <strong>stesso numero</strong> (diverso da 0), il <strong>risultato non cambia</strong>!
-                </p>
-                <div class="bg-white rounded-xl border border-amber-200 p-2 text-xs font-cifre font-bold space-y-1.5 text-center">
-                  <div class="flex items-center justify-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950">18 : 6 = 3</span>
-                    <span class="text-indigo-700 font-black">──(:2)──▶</span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-950">9 : 3 = 3</span>
-                  </div>
-                  <div class="flex items-center justify-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950">120 : 20 = 6</span>
-                    <span class="text-indigo-700 font-black">──(:10)─▶</span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-950">12 : 2 = 6</span>
-                  </div>
-                </div>
-                <p class="text-[11px] font-leggibile text-slate-600 leading-snug">
-                  💡 <strong>Attenzione:</strong> la divisione <strong>NON</strong> gode della proprietà commutativa (<span class="font-cifre font-bold">12 : 3 ≠ 3 : 12</span>).
-                </p>
-              </div>
-            </div>
-
-            <!-- 2.4 COMPORTAMENTO DI 0 E 1 + DIVISIO 10/100/1000 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="teo3div-box rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-3 flex flex-col gap-1.5">
-                <div class="font-black text-sm text-rose-950 font-display">🔢 Lo 0 e l’1 nella Divisione</div>
-                <ul class="text-xs font-leggibile text-slate-800 space-y-1">
-                  <li>• <strong>Dividere per 1:</strong> lascia il numero invariato (<span class="font-cifre font-bold">15 : 1 = 15</span>).</li>
-                  <li>• <strong>Numero diviso se stesso:</strong> fa sempre 1 (<span class="font-cifre font-bold">9 : 9 = 1</span>).</li>
-                  <li>• <strong>0 diviso un numero:</strong> fa sempre 0 (<span class="font-cifre font-bold">0 : 7 = 0</span> — se hai 0 caramelle, dai 0 a testa).</li>
-                  <li>• <strong>Dividere per 0:</strong> è <strong class="text-rose-700">IMPOSSIBILE</strong> (<span class="font-cifre font-bold">7 : 0 = impossibile</span> — nessun numero moltiplicato per 0 dà 7!).</li>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-leggibile text-slate-800">
+              <div class="teo3div-box bg-white rounded-xl border border-amber-300 p-2.5 flex flex-col gap-1">
+                <div class="font-black text-amber-900 font-display">TERMINI, RESTO, 0 e 1</div>
+                <p><strong>Termini:</strong> <span class="font-cifre font-bold">dividendo : divisore = quoto / quoziente</span> (con eventuale <strong>resto</strong>).</p>
+                <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                  <li><strong>Regola del resto:</strong> il resto è sempre <strong>più piccolo del divisore</strong> (<span class="font-cifre">resto &lt; divisore</span>).</li>
+                  <li><strong>: 1</strong> lascia il numero uguale (<span class="font-cifre">15 : 1 = 15</span>).</li>
+                  <li><strong>0 : n = 0</strong> (se hai 0 caramelle, ne dai 0 a testa). <strong>n : 0 è IMPOSSIBILE!</strong></li>
+                  <li><strong>Proprietà invariantiva:</strong> dividendo o moltiplicando entrambi i termini per lo stesso numero diverso da 0, il risultato non cambia (<span class="font-cifre">18 : 6 = 9 : 3 = 3</span>).</li>
                 </ul>
               </div>
 
-              <div class="teo3div-box rounded-2xl border-2 border-teal-200 bg-teal-50/40 p-3 flex flex-col gap-1.5">
-                <div class="font-black text-sm text-teal-950 font-display">🧱 Dividere per 10, 100 e 1.000</div>
-                <p class="text-xs font-leggibile text-slate-800 leading-snug">
-                  Dividere per <strong>10, 100 o 1.000</strong> trasforma ogni marca in quella inferiore (<strong>10 volte più piccola</strong>), quindi ogni cifra scorre di <strong>1, 2 o 3 posti a destra</strong>:
-                </p>
-                <div class="bg-white rounded-xl border border-teal-200 p-2 text-xs font-cifre font-black text-center text-teal-950 space-y-0.5">
-                  <div>800 : 10 = <span class="text-emerald-700">80</span> &nbsp;•&nbsp; 800 : 100 = <span class="text-emerald-700">8</span></div>
-                  <div>3.000 : 1.000 = <span class="text-emerald-700">3</span> &nbsp;•&nbsp; 4.500 : 100 = <span class="text-emerald-700">45</span></div>
-                </div>
+              <div class="teo3div-box bg-white rounded-xl border border-amber-300 p-2.5 flex flex-col gap-1">
+                <div class="font-black text-amber-900 font-display">÷10 / ÷100 / ÷1.000, COLONNA &amp; PROVA</div>
+                <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                  <li>Per dividere per <strong>10, 100 o 1.000</strong>, le cifre scorrono a destra di 1, 2 o 3 posti (togliamo 1, 2 o 3 zeri finali, es. <span class="font-cifre">4.500 : 100 = 45</span>).</li>
+                  <li><strong>In colonna:</strong> partiamo sempre dalla <strong>cifra più a sinistra</strong> (se è più piccola del divisore prendiamo le prime due cifre).</li>
+                  <li><strong>Prova inversa:</strong> <span class="font-cifre font-bold">(quoziente × divisore) + resto = dividendo</span>.</li>
+                </ul>
               </div>
             </div>
           </article>
 
           <!-- =============================================================== -->
-          <!-- SEZIONE 3: ESEMPIO GUIDATO IN COLONNA (NUOVA ANIMAZIONE)        -->
+          <!-- SEZIONE 3: ESEMPIO GUIDATO IN COLONNA                           -->
           <!-- =============================================================== -->
           <article id="teo3div-sec-3" class="teo3div-section w-full bg-white/95 rounded-2xl border-2 border-emerald-400 p-3 sm:p-4 flex flex-col gap-2.5 shadow-xs">
             <h2 class="text-base sm:text-lg font-black text-emerald-950 font-display">
@@ -1698,16 +1485,16 @@
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <div class="flex items-center flex-wrap gap-1.5 text-xs font-display font-bold text-slate-700">
                   <label for="teo3div-inp-dividend">Dividendo:</label>
-                  <input id="teo3div-inp-dividend" type="text" inputmode="numeric" value="262" class="teo3div-input w-24 px-2 py-1 rounded-xl border-2 border-emerald-400 bg-white text-center font-cifre font-black text-sm text-slate-900" onkeydown="if(event.key==='Enter') teo3divApplyParams()">
+                  <input id="teo3div-inp-dividend" type="text" inputmode="numeric" value="156" class="teo3div-input w-24 px-2 py-1 rounded-xl border-2 border-slate-300 bg-white text-center font-cifre font-black text-sm text-slate-900" onkeydown="if(event.key==='Enter') teo3divApplyParams()">
                   <span>:</span>
                   <label for="teo3div-inp-divisor">Divisore:</label>
-                  <input id="teo3div-inp-divisor" type="text" inputmode="numeric" value="6" class="teo3div-input w-14 px-2 py-1 rounded-xl border-2 border-slate-400 bg-white text-center font-cifre font-black text-sm text-slate-900" onkeydown="if(event.key==='Enter') teo3divApplyParams()">
+                  <input id="teo3div-inp-divisor" type="text" inputmode="numeric" value="6" class="teo3div-input w-14 px-2 py-1 rounded-xl border-2 border-rose-300 bg-white text-center font-cifre font-black text-sm text-slate-900" onkeydown="if(event.key==='Enter') teo3divApplyParams()">
                   <button type="button" onclick="teo3divApplyParams()" class="px-3 py-1 rounded-xl bg-slate-600 hover:bg-slate-500 text-white font-black text-xs font-display shadow-xs active:scale-95 transition">Applica</button>
                 </div>
                 <div class="flex items-center flex-wrap gap-1 text-[11px] font-cifre font-bold">
-                  <button type="button" onclick="teo3divSetPreset(262,6)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-slate-700">262 : 6</button>
                   <button type="button" onclick="teo3divSetPreset(156,6)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-slate-700">156 : 6</button>
                   <button type="button" onclick="teo3divSetPreset(95,4)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-slate-700">95 : 4</button>
+                  <button type="button" onclick="teo3divSetPreset(268,4)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-slate-700">268 : 4</button>
                   <button type="button" onclick="teo3divSetPreset(1248,6)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-slate-700">1.248 : 6</button>
                 </div>
               </div>
@@ -1732,7 +1519,7 @@
                 </div>
               </div>
 
-              <div id="teo3div-caption" class="w-full min-h-[2.8rem] flex items-center justify-center text-center text-xs sm:text-sm font-leggibile text-slate-900 bg-white rounded-xl border border-amber-200 px-3 py-2 leading-relaxed"></div>
+              <div id="teo3div-caption" class="w-full min-h-[2.8rem] text-center text-xs sm:text-sm font-leggibile text-slate-900 bg-white rounded-xl border border-amber-200 px-3 py-2.5 leading-relaxed"></div>
 
               <div class="w-full grid grid-cols-2 sm:flex sm:items-center sm:justify-center gap-1.5 sm:gap-2">
                 <button type="button" onclick="teo3divPrevStep()" id="teo3div-btn-prev" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-45 disabled:cursor-not-allowed text-slate-800 border border-slate-300 font-black text-xs font-display shadow-xs active:scale-95 transition text-center">◀ Passo indietro</button>
@@ -1768,42 +1555,6 @@
             <div id="teo3div-quiz-summary" class="q-no-print hidden px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-950 text-xs sm:text-sm font-black font-display text-center"></div>
             <div class="q-print-only">
               <div id="teo3div-quiz-print" class="flex flex-col gap-2 text-xs font-leggibile text-slate-900"></div>
-            </div>
-          </article>
-
-          <!-- =============================================================== -->
-          <!-- SEZIONE 5: LA REGOLA D'ORO (RIASSUNTO FINALE + DOPPIA ANIMA)    -->
-          <!-- =============================================================== -->
-          <article id="teo3div-sec-5" data-a4-block="sintesi" class="teo3div-section w-full bg-amber-50/90 rounded-2xl border-2 border-amber-400 p-3 sm:p-4 flex flex-col gap-2.5 shadow-xs">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <h2 class="text-base sm:text-lg font-black text-amber-950 font-display">
-                5. La Regola d’Oro — Riassunto da Ricordare
-              </h2>
-              <button type="button" onclick="teo3divSpeakRule()" id="teo3div-rule-voice-btn" class="q-no-print px-2.5 py-1 rounded-xl bg-amber-200 hover:bg-amber-300 border border-amber-500 text-amber-950 text-xs font-black font-display active:scale-95 transition">
-                🔊 Ascolta la regola
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-leggibile text-slate-800">
-              <div class="teo3div-box bg-white rounded-xl border border-amber-300 p-2.5 flex flex-col gap-1">
-                <div class="font-black text-amber-900 font-display">DOPPIA ANIMA, TERMINI, 0 e 1</div>
-                <ul class="list-disc pl-4 space-y-0.5 text-xs">
-                  <li><strong>Doppia anima:</strong> <strong>Ripartizione</strong> (distribuisco in parti uguali) e <strong>Contenenza</strong> (formo gruppi uguali).</li>
-                  <li><strong>Termini:</strong> <span class="font-cifre font-bold">dividendo : divisore = quoto / quoziente</span> + eventuale <strong>resto</strong>.</li>
-                  <li><strong>Regola del resto:</strong> il resto è sempre <strong>più piccolo del divisore</strong> (<span class="font-cifre">resto &lt; divisore</span>).</li>
-                  <li><strong>0 e 1:</strong> <span class="font-cifre">15 : 1 = 15</span> • <span class="font-cifre">0 : 8 = 0</span> • <strong class="text-rose-700"><span class="font-cifre">8 : 0</span> è IMPOSSIBILE!</strong></li>
-                </ul>
-              </div>
-
-              <div class="teo3div-box bg-white rounded-xl border border-amber-300 p-2.5 flex flex-col gap-1">
-                <div class="font-black text-amber-900 font-display">PROPRIETÀ, ÷10/100/1.000, COLONNA &amp; PROVA</div>
-                <ul class="list-disc pl-4 space-y-0.5 text-xs">
-                  <li><strong>Proprietà invariantiva:</strong> dividendo o moltiplicando entrambi i termini per lo stesso numero (≠ 0), il risultato non cambia (<span class="font-cifre">18 : 6 = 9 : 3 = 3</span>).</li>
-                  <li><strong>÷10, ÷100, ÷1.000:</strong> ogni marca scende di 1, 2 o 3 posti a destra (<span class="font-cifre">4.500 : 100 = 45</span>).</li>
-                  <li><strong>In colonna:</strong> si parte sempre da <strong>sinistra</strong> (se la prima cifra è minore del divisore si prendono le prime due).</li>
-                  <li><strong>Prova inversa:</strong> <span class="font-cifre font-bold">(quoziente × divisore) + resto = dividendo</span>.</li>
-                </ul>
-              </div>
             </div>
           </article>
 
@@ -3860,7 +3611,17 @@
     </div>
   </div>
 
-  <div id="modal-div3-spiegazione" class="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-3 hidden" data-card-owner="divisioni_v3">
+  <div id="teo3div-preview-bar" class="teo3div-preview-bar no-print w-full bg-slate-900 text-white px-3 items-center justify-between flex-nowrap gap-2 text-xs shadow-lg" data-card-owner="teo3_divisione_significati_colonna">
+      <div class="flex items-center gap-2 font-display min-w-0">
+        <span class="font-black truncate">🖨️ Anteprima Stampa A4 — Raccoglitore ad anelli</span>
+        <span class="hidden md:inline text-slate-300 whitespace-nowrap">(margine sinistro 24 mm per i 3 fori)</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm font-display whitespace-nowrap cursor-pointer shadow-sm">🖨️ Stampa ora A4</button>
+        <button type="button" onclick="teo3divTogglePrintPreview(false)" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs sm:text-sm font-display whitespace-nowrap cursor-pointer shadow-sm">✕ Chiudi anteprima</button>
+      </div>
+    </div>
+<div id="modal-div3-spiegazione" class="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-3 hidden" data-card-owner="divisioni_v3">
     <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-slate-400 shadow-2xl max-w-2xl w-full flex flex-col justify-between max-h-[93dvh] relative z-[9999]">
       <div class="flex items-center justify-between border-b-2 border-slate-100 pb-2 mb-2 shrink-0">
         <h3 id="div3-modal-title" class="text-base sm:text-lg font-black text-slate-950 font-display">Come si fa?</h3>
@@ -9017,7 +8778,7 @@
 (function() {
   window.QUADERNO_CARDS = window.QUADERNO_CARDS || {};
   window.QUADERNO_ARCADE_GAMES = window.QUADERNO_ARCADE_GAMES || {};
-  window.QUADERNO_META = [{"key":"teo3_divisione_significati_colonna","title":"La Divisione","kind":"card","cardType":"teoria","visibilityMode":"visible","scheduleWindows":[{"from":"","to":""}]},{"key":"divisioni_v3","title":"Divisioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"anim_divisione_colonna_v3","title":"Animazioni della Divisione","kind":"card","cardType":"animazione","visibilityMode":"visible","scheduleWindows":[]},{"key":"moltiplicazioni","title":"Moltiplicazioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"tabelline","title":"Tabelline","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"sottrazioni","title":"Sottrazioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"addizioni","title":"Addizioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"tappa_1000","title":"Tappa a 1.000","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"scomposizioni","title":"Scomposizioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"proprieta_moltiplicazioni","title":"Proprietà delle moltiplicazioni","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_amici_10_100","title":"Amici del 10 e del 100","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_cornici_20_raddoppi","title":"Cornici del 20 & Raddoppi","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_retta_vuota","title":"Retta dei Numeri Vuota","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_blocchi_base10","title":"Blocchi Base 10 (k, h, da, u)","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]}];
+  window.QUADERNO_META = [{"key":"teo3_divisione_significati_colonna","title":"La Divisione","kind":"card","cardType":"teoria","visibilityMode":"visible","scheduleWindows":[]},{"key":"divisioni_v3","title":"Divisioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"anim_divisione_colonna_v3","title":"Animazioni della Divisione","kind":"card","cardType":"animazione","visibilityMode":"visible","scheduleWindows":[]},{"key":"moltiplicazioni","title":"Moltiplicazioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"tabelline","title":"Tabelline","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"sottrazioni","title":"Sottrazioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"addizioni","title":"Addizioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"tappa_1000","title":"Tappa a 1.000","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"scomposizioni","title":"Scomposizioni","kind":"card","cardType":"esercizio","visibilityMode":"visible","scheduleWindows":[]},{"key":"proprieta_moltiplicazioni","title":"Proprietà delle moltiplicazioni","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_amici_10_100","title":"Amici del 10 e del 100","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_cornici_20_raddoppi","title":"Cornici del 20 & Raddoppi","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_retta_vuota","title":"Retta dei Numeri Vuota","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]},{"key":"lab_blocchi_base10","title":"Blocchi Base 10 (k, h, da, u)","kind":"card","cardType":"laboratorio","visibilityMode":"visible","scheduleWindows":[]}];
   window.QUADERNO_VOICE_CONFIG = {"preferredVoice":"","rate":1.01,"pitch":0.85};
   window.sessionExercises = window.sessionExercises || [];
 
@@ -11226,46 +10987,39 @@
 (function() {
       const CARD_KEY = 'teo3_divisione_significati_colonna';
       const PLACE_META = {
-        k:  { text: 'text-purple-700' },
+        k:  { text: 'text-amber-700' },
         h:  { text: 'text-emerald-700' },
         da: { text: 'text-rose-600' },
         u:  { text: 'text-slate-600' }
       };
 
-      let config = { allowCustomInputs: true, showVisualAids: true, autoStepPauseMs: 750, showMiniCheck: true };
+      let config = { allowCustomInputs: true, showVisualAids: true, autoStepPauseMs: 900, showMiniCheck: true };
       let showAids = true;
       let zoomPercent = 100;
 
-      // Stato Sezione 1 (Ripartizione / Contenenza SVG + Blocchi Base 10)
+      // Stato Laboratorio Sezione 1
       let activeLab = 'ripart';
-      let sigTotal = 14;
-      let sigDiv = 3;
-      let sigStep = 0;
-      let sigAutoRunning = false;
-      let sigToken = 0;
-      let sigBusy = false;
+      let ripTotal = 14;
+      let ripBaskets = 3;
+      let ripRounds = 0;
 
-      const B10_ORDER = ['u', 'da', 'h', 'k'];
-      const B10_META = {
-        k:  { val: 1000, singular: 'migliaio (cubo viola)', plural: 'migliaia (cubi viola)', bg: 'bg-purple-50', border: 'border-purple-300' },
-        h:  { val: 100,  singular: 'centinaio (quadrato verde)', plural: 'centinaia (quadrati verdi)', bg: 'bg-emerald-50', border: 'border-emerald-300' },
-        da: { val: 10,   singular: 'decina (bastoncino rosso)', plural: 'decine (bastoncini rossi)', bg: 'bg-rose-50', border: 'border-rose-300' },
-        u:  { val: 1,    singular: 'unità (quadratino blu)', plural: 'unità (quadratini blu)', bg: 'bg-slate-50', border: 'border-slate-300' }
-      };
-      let b10Value = 800;
-      let b10Token = 0;
-      let b10Busy = false;
-      let invMult = 1;
+      let conTotal = 14;
+      let conSize = 4;
+      let conGroups = 0;
 
-      // Stato Sezione 3 (Divisione in Colonna)
-      let curParams = { dividend: 262, divisor: 6 };
+      let p10Base = 4000;
+      let p10Div = 1;
+      let invMult = 1; // 1 = 18:6, 0.5 = 9:3, 2 = 36:12
+
+      // Stato Sezione 3
+      let curParams = { dividend: 156, divisor: 6 };
       let steps = [];
       let currentStepIdx = 0;
       let isAuto = false;
       let runId = 0;
       let activeUtterance = null;
 
-      // Stato Sezione 4 (Mini-Check)
+      // Stato Sezione 4
       let quizIdx = 0;
       let quizAnswers = {};
       let quizRewardedSets = new Set();
@@ -11400,8 +11154,6 @@
         runId++;
         isAuto = false;
         activeUtterance = null;
-        sigCancelAuto();
-        b10CancelRun();
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
         if (window.Quaderno && typeof window.Quaderno.stopSpeak === 'function') window.Quaderno.stopSpeak();
         const btn = document.getElementById('teo3div-btn-voice-toggle');
@@ -11414,7 +11166,7 @@
       function speakStepText(plainText, token) {
         return new Promise(resolve => {
           if (!plainText || !('speechSynthesis' in window)) {
-            setTimeout(resolve, isAuto ? 1200 : 120);
+            setTimeout(resolve, isAuto ? 1300 : 120);
             return;
           }
           try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -11436,589 +11188,204 @@
           };
           utt.onend = () => setTimeout(finish, 240);
           utt.onerror = () => finish();
-          const safetyTimer = setTimeout(finish, Math.max(7000, plainText.length * 145));
-          if (token !== undefined && runId !== token) { finish(); return; }
+          const safetyTimer = setTimeout(finish, Math.max(8000, plainText.length * 160));
+          if (runId !== token) { finish(); return; }
           try { window.speechSynthesis.speak(utt); } catch (e) { finish(); }
         });
       }
 
-      /* ===================================================================== */
-      /* SEZIONE 1: LABORATORIO VISIVO CON ANIMAZIONI REALI                    */
-      /* ===================================================================== */
-      function sigCancelAuto() {
-        sigToken++;
-        sigAutoRunning = false;
-        sigBusy = false;
-        const bAuto = document.getElementById('teo3div-sig-btn-auto');
-        if (bAuto) bAuto.innerText = '▶ Automatico';
-      }
-
-      function b10CancelRun() {
-        b10Token++;
-        b10Busy = false;
-        b10SyncButtons();
-      }
-
-      window.teo3divSelectLab = function(t) {
-        sigCancelAuto();
-        b10CancelRun();
-        activeLab = ['ripart', 'conten', 'p10'].includes(t) ? t : 'ripart';
-        ['ripart', 'conten', 'p10'].forEach(k => {
-          const b = document.getElementById('teo3div-lab-btn-' + k);
+      /* ---------------- SEZIONE 1: LABORATORIO VISIVO ---------------- */
+      function renderLab() {
+        ['ripart', 'conten', 'p10'].forEach(t => {
+          const b = document.getElementById('teo3div-lab-btn-' + t);
           if (!b) return;
-          const actColor = k === 'conten' ? 'bg-emerald-600' : (k === 'p10' ? 'bg-teal-600' : 'bg-slate-600');
-          b.className = k === activeLab
-            ? `py-1.5 px-2 rounded-xl ${actColor} text-white font-black text-xs font-display text-center shadow-xs`
+          b.className = t === activeLab
+            ? 'py-1.5 px-2 rounded-xl bg-slate-600 text-white font-black text-xs font-display text-center shadow-xs'
             : 'py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs font-display text-center';
         });
 
-        const isP10 = activeLab === 'p10';
-        document.getElementById('teo3div-lab-sig-wrap')?.classList.toggle('hidden', isP10);
-        document.getElementById('teo3div-lab-b10-wrap')?.classList.toggle('hidden', !isP10);
+        const stage = document.getElementById('teo3div-lab-stage');
+        if (!stage) return;
 
-        if (!isP10) {
-          const divLbl = document.getElementById('teo3div-sig-div-lbl');
-          if (divLbl) divLbl.innerText = activeLab === 'ripart' ? 'Cestini:' : 'Per sacchetto:';
-          teo3divSigReset(false);
-        } else {
-          b10RenderStatic();
-        }
-      };
+        if (activeLab === 'ripart') {
+          const maxRounds = Math.floor(ripTotal / ripBaskets);
+          const distributed = ripRounds * ripBaskets;
+          const remaining = ripTotal - distributed;
+          const finished = ripRounds >= maxRounds;
 
-      /* --- 1A. RIPARTIZIONE E CONTENENZA (SVG FLUIDO) --- */
-      function sigGetMaxSteps() { return Math.floor(sigTotal / sigDiv); }
+          const pileTokens = Array.from({ length: remaining }, () =>
+            `<span class="w-4 h-4 rounded-full ${finished && remaining > 0 ? 'bg-amber-400 border-amber-700 teo3div-pop' : 'bg-rose-500 border-rose-700'} border inline-block"></span>`
+          ).join('');
 
-      function sigGetContainerLayout(count) {
-        const w = 560, padX = 20, gap = count > 6 ? 6 : 12;
-        const boxW = Math.min(114, Math.floor((w - padX * 2 - gap * (count - 1)) / count));
-        const totalW = count * boxW + (count - 1) * gap;
-        const startX = activeLab === 'ripart' ? Math.round((w - totalW) / 2) : padX;
-        const boxes = [];
-        for (let i = 0; i < count; i++) boxes.push({ x: startX + i * (boxW + gap), y: 122, w: boxW, h: 126 });
-        return boxes;
-      }
-
-      function sigGetCandyPilePos(idx, total) {
-        const cols = Math.min(10, total);
-        const row = Math.floor(idx / cols);
-        const col = idx % cols;
-        const rowCount = row === 0 ? Math.min(cols, total) : (total - cols);
-        const stepX = 40;
-        const startX = 280 - ((rowCount - 1) * stepX) / 2;
-        const y = total > 10 ? (38 + row * 28) : 52;
-        return { x: startX + col * stepX, y };
-      }
-
-      function sigGetSlotInBox(box, slotIdx) {
-        const cols = box.w >= 96 ? 3 : 2;
-        const row = Math.floor(slotIdx / cols);
-        const col = slotIdx % cols;
-        const cellW = (box.w - 16) / cols;
-        return { x: box.x + 8 + cellW * (col + 0.5), y: box.y + 34 + row * 24 };
-      }
-
-      function sigBuildSceneSvg() {
-        const svg = document.getElementById('teo3div-sig-svg');
-        if (!svg) return;
-        const isRip = activeLab === 'ripart';
-        const maxSteps = sigGetMaxSteps();
-        const boxCount = isRip ? sigDiv : Math.max(1, maxSteps);
-        const boxes = sigGetContainerLayout(boxCount);
-
-        let html = `
-          <rect x="18" y="10" width="524" height="82" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" />
-          <text x="280" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e" font-family="Fredoka, sans-serif">
-            Tavolo: ${sigTotal} caramelle
-          </text>
-        `;
-
-        boxes.forEach((b, i) => {
-          const fill = isRip ? '#eff6ff' : '#ecfdf5';
-          const stroke = isRip ? '#3b82f6' : '#10b981';
-          const titleFill = isRip ? '#1e3a8a' : '#065f46';
-          const title = isRip ? `Cestino ${i + 1}` : (boxCount > 6 ? `Sacc. ${i + 1}` : `Sacchetto ${i + 1}`);
-          const isVisibleBox = isRip || i <= sigStep;
-          const isEmptyCurrent = !isRip && i === sigStep;
-          const opacity = isVisibleBox ? (isEmptyCurrent ? '0.85' : '1') : '0';
-          const dash = isEmptyCurrent ? 'stroke-dasharray="5 4"' : '';
-
-          html += `
-            <g id="teo3div-sig-box-${i}" style="opacity:${opacity}; transition: opacity 0.4s ease;">
-              <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="16" fill="${fill}" stroke="${stroke}" stroke-width="2.5" ${dash} />
-              <text x="${b.x + b.w / 2}" y="${b.y + 18}" text-anchor="middle" font-size="${boxCount > 6 ? 9.5 : 11}" font-weight="800" fill="${titleFill}" font-family="Fredoka, sans-serif">${title}</text>
-              <text id="teo3div-sig-cnt-${i}" x="${b.x + b.w / 2}" y="${b.y + b.h - 9}" text-anchor="middle" font-size="11" font-weight="900" fill="${titleFill}" font-family="Fredoka, sans-serif">0</text>
-            </g>
-          `;
-        });
-
-        const colors = ['#f43f5e', '#fb923c', '#ec4899', '#8b5cf6', '#0ea5e9'];
-        for (let i = 0; i < sigTotal; i++) {
-          const pos = sigGetCandyPilePos(i, sigTotal);
-          const col = colors[i % colors.length];
-          html += `
-            <g id="teo3div-candy-${i}" class="teo3div-candy" style="transform: translate(${pos.x}px, ${pos.y}px);">
-              <polygon points="-13,-5 -8,0 -13,5" fill="${col}" opacity="0.85" />
-              <polygon points="13,-5 8,0 13,5" fill="${col}" opacity="0.85" />
-              <circle cx="0" cy="0" r="8.5" fill="${col}" stroke="#ffffff" stroke-width="1.8" />
-              <circle cx="-2.5" cy="-2.5" r="2.2" fill="#ffffff" opacity="0.55" />
-            </g>
-          `;
-        }
-
-        html += `
-          <g id="teo3div-sig-rem-badge" style="opacity:0; transition: opacity 0.35s ease;">
-            <rect x="165" y="68" width="230" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
-            <text id="teo3div-sig-rem-txt" x="280" y="82" text-anchor="middle" font-size="11" font-weight="900" fill="#92400e" font-family="Fredoka, sans-serif"></text>
-          </g>
-        `;
-        svg.innerHTML = html;
-      }
-
-      function sigUpdateStatusTexts() {
-        const isRip = activeLab === 'ripart';
-        const maxSteps = sigGetMaxSteps();
-        const rem = sigTotal - sigStep * sigDiv;
-        const finished = sigStep >= maxSteps;
-
-        const formulaEl = document.getElementById('teo3div-sig-formula');
-        const capEl = document.getElementById('teo3div-sig-caption');
-        const btnStep = document.getElementById('teo3div-sig-btn-step');
-        const btnAuto = document.getElementById('teo3div-sig-btn-auto');
-
-        if (btnStep) {
-          btnStep.disabled = finished || sigBusy;
-          btnStep.innerText = isRip
-            ? (finished ? 'Distribuzione completata ✓' : `Distribuisci giro ${sigStep + 1} ➔`)
-            : (finished ? 'Tutti i sacchetti pronti ✓' : `Forma sacchetto ${sigStep + 1} (da ${sigDiv}) ➔`);
-        }
-        if (btnAuto) {
-          btnAuto.disabled = finished && !sigAutoRunning;
-          btnAuto.innerText = sigAutoRunning ? '⏸ Pausa' : '▶ Automatico';
-        }
-        if (formulaEl) {
-          if (isRip) {
-            formulaEl.innerHTML = `${sigTotal} : ${sigDiv} = <span class="text-slate-700">${sigStep}</span> in ogni cestino` +
-              (finished && rem > 0 ? ` • <span class="text-amber-700">resto ${rem}</span>` : (finished ? ' • <span class="text-emerald-700">resto 0 ✓</span>' : ''));
-          } else {
-            formulaEl.innerHTML = `${sigTotal} : ${sigDiv} = <span class="text-emerald-700">${sigStep}</span> ${sigStep === 1 ? 'sacchetto' : 'sacchetti'}` +
-              (finished && rem > 0 ? ` • <span class="text-amber-700">resto ${rem}</span>` : (finished ? ' • <span class="text-emerald-700">resto 0 ✓</span>' : ''));
-          }
-        }
-        const remBadge = document.getElementById('teo3div-sig-rem-badge');
-        const remTxt = document.getElementById('teo3div-sig-rem-txt');
-        if (remBadge && remTxt) {
-          if (finished && rem > 0) {
-            remBadge.style.opacity = '1';
-            remTxt.textContent = isRip
-              ? `Resto: ${rem} (non bastano per ${sigDiv} cestini!)`
-              : `Resto: ${rem} (non bastano per un sacchetto da ${sigDiv}!)`;
-          } else {
-            remBadge.style.opacity = '0';
-          }
-        }
-        if (capEl && sigStep === 0) {
-          capEl.innerHTML = isRip
-            ? `Abbiamo <strong>${sigTotal} caramelle</strong> e <strong>${sigDiv} cestini</strong>: distribuiamole una alla volta in ogni cestino!`
-            : `Abbiamo <strong>${sigTotal} caramelle</strong>: riempiamo un sacchetto da <strong>${sigDiv} caramelle</strong> alla volta!`;
-        }
-      }
-
-      window.teo3divSigApplyParams = function() {
-        const t = parseInt(document.getElementById('teo3div-sig-tot')?.value, 10);
-        const d = parseInt(document.getElementById('teo3div-sig-div')?.value, 10);
-        sigTotal = isNaN(t) ? 14 : Math.max(4, Math.min(20, t));
-        sigDiv = isNaN(d) ? 3 : Math.max(2, Math.min(5, d));
-        const tEl = document.getElementById('teo3div-sig-tot');
-        const dEl = document.getElementById('teo3div-sig-div');
-        if (tEl) tEl.value = String(sigTotal);
-        if (dEl) dEl.value = String(sigDiv);
-        teo3divSigReset(false);
-      };
-
-      window.teo3divSigSetPreset = function(tot, div) {
-        sigTotal = tot; sigDiv = div;
-        const tEl = document.getElementById('teo3div-sig-tot');
-        const dEl = document.getElementById('teo3div-sig-div');
-        if (tEl) tEl.value = String(tot);
-        if (dEl) dEl.value = String(div);
-        teo3divSigReset(false);
-      };
-
-      window.teo3divSigReset = function(speakIntro) {
-        sigCancelAuto();
-        sigStep = 0;
-        sigBuildSceneSvg();
-        sigUpdateStatusTexts();
-        if (speakIntro) {
-          const msg = activeLab === 'ripart'
-            ? `Distribuiamo ${sigTotal} caramelle in ${sigDiv} cestini.`
-            : `Formiamo sacchetti da ${sigDiv} caramelle con ${sigTotal} caramelle.`;
-          speakStepText(msg);
-        }
-      };
-
-      async function sigRunOneStep(localToken) {
-        const isRip = activeLab === 'ripart';
-        const maxSteps = sigGetMaxSteps();
-        if (sigStep >= maxSteps) return;
-        sigBusy = true;
-        sigUpdateStatusTexts();
-
-        const boxCount = isRip ? sigDiv : Math.max(1, maxSteps);
-        const boxes = sigGetContainerLayout(boxCount);
-        const capEl = document.getElementById('teo3div-sig-caption');
-
-        if (isRip) {
-          const roundIdx = sigStep;
-          if (capEl) capEl.innerHTML = `Giro <strong>${roundIdx + 1}</strong>: diamo 1 caramella a ciascuno dei <strong>${sigDiv} cestini</strong>.`;
-          for (let b = 0; b < sigDiv; b++) {
-            if (localToken !== sigToken) { sigBusy = false; return; }
-            const candyIdx = roundIdx * sigDiv + b;
-            const candyEl = document.getElementById(`teo3div-candy-${candyIdx}`);
-            const dest = sigGetSlotInBox(boxes[b], roundIdx);
-            if (candyEl) candyEl.style.transform = `translate(${dest.x}px, ${dest.y}px)`;
-            const boxEl = document.getElementById(`teo3div-sig-box-${b}`);
-            if (boxEl) { boxEl.classList.remove('teo3div-basket-bounce'); void boxEl.offsetWidth; boxEl.classList.add('teo3div-basket-bounce'); }
-            const cntEl = document.getElementById(`teo3div-sig-cnt-${b}`);
-            if (cntEl) cntEl.textContent = String(roundIdx + 1);
-            await new Promise(r => setTimeout(r, 230));
-          }
-          sigStep++;
-          await new Promise(r => setTimeout(r, 400));
-        } else {
-          const gIdx = sigStep;
-          const boxEl = document.getElementById(`teo3div-sig-box-${gIdx}`);
-          if (boxEl) {
-            boxEl.style.opacity = '1';
-            boxEl.querySelector('rect')?.removeAttribute('stroke-dasharray');
-          }
-          if (capEl) capEl.innerHTML = `Sacchetto <strong>${gIdx + 1}</strong>: raccogliamo insieme <strong>${sigDiv} caramelle</strong>!`;
-          for (let k = 0; k < sigDiv; k++) {
-            if (localToken !== sigToken) { sigBusy = false; return; }
-            const candyIdx = gIdx * sigDiv + k;
-            const candyEl = document.getElementById(`teo3div-candy-${candyIdx}`);
-            const dest = sigGetSlotInBox(boxes[gIdx], k);
-            if (candyEl) candyEl.style.transform = `translate(${dest.x}px, ${dest.y}px)`;
-            const cntEl = document.getElementById(`teo3div-sig-cnt-${gIdx}`);
-            if (cntEl) cntEl.textContent = String(k + 1);
-            await new Promise(r => setTimeout(r, 170));
-          }
-          if (boxEl) { boxEl.classList.remove('teo3div-basket-bounce'); void boxEl.offsetWidth; boxEl.classList.add('teo3div-basket-bounce'); }
-          sigStep++;
-          if (sigStep < maxSteps) {
-            const nextBoxEl = document.getElementById(`teo3div-sig-box-${sigStep}`);
-            if (nextBoxEl) {
-              nextBoxEl.style.opacity = '0.85';
-              nextBoxEl.querySelector('rect')?.setAttribute('stroke-dasharray', '5 4');
-            }
-          }
-          await new Promise(r => setTimeout(r, 400));
-        }
-
-        if (localToken !== sigToken) { sigBusy = false; return; }
-        sigBusy = false;
-        const rem = sigTotal - sigStep * sigDiv;
-        const finished = sigStep >= maxSteps;
-        if (finished && capEl) {
-          if (isRip) {
-            capEl.innerHTML = rem > 0
-              ? `Finito! Ogni cestino ha <strong>${sigStep} caramelle</strong> e ne avanzano <strong>${rem} di resto</strong>.`
-              : `Finito! Ogni cestino ha esattamente <strong>${sigStep} caramelle</strong>, resto 0!`;
-          } else {
-            capEl.innerHTML = rem > 0
-              ? `Finito! Abbiamo formato <strong>${sigStep} sacchetti</strong> da ${sigDiv} e avanzano <strong>${rem} caramelle di resto</strong>.`
-              : `Finito! Abbiamo formato esattamente <strong>${sigStep} sacchetti</strong> da ${sigDiv}, resto 0!`;
-          }
-        }
-        sigUpdateStatusTexts();
-      }
-
-      window.teo3divSigNextStep = function() {
-        if (sigBusy || sigStep >= sigGetMaxSteps()) return;
-        sigCancelAuto();
-        const tk = ++sigToken;
-        sigRunOneStep(tk);
-      };
-
-      window.teo3divSigToggleAuto = async function() {
-        if (sigAutoRunning) { sigCancelAuto(); sigUpdateStatusTexts(); return; }
-        if (sigStep >= sigGetMaxSteps()) teo3divSigReset(false);
-        const tk = ++sigToken;
-        sigAutoRunning = true;
-        sigUpdateStatusTexts();
-        while (sigAutoRunning && sigToken === tk && sigStep < sigGetMaxSteps()) {
-          await sigRunOneStep(tk);
-          if (!sigAutoRunning || sigToken !== tk) break;
-          await new Promise(r => setTimeout(r, 420));
-        }
-        if (sigToken === tk) { sigAutoRunning = false; sigUpdateStatusTexts(); }
-      };
-
-      /* --- 1B. BLOCCHI BASE 10 (:10, :100, :1.000 / ×10, ×100) --- */
-      function b10Decompose(val) {
-        const v = Math.max(1, Math.min(9999, Math.round(val || 0)));
-        return { k: Math.floor(v / 1000), h: Math.floor((v % 1000) / 100), da: Math.floor((v % 100) / 10), u: v % 10 };
-      }
-
-      function b10GetBlocksList(val) {
-        const d = b10Decompose(val), list = [];
-        ['k', 'h', 'da', 'u'].forEach(u => { for (let i = 0; i < d[u]; i++) list.push(u); });
-        return list;
-      }
-
-      function b10DescribeDecomposition(val) {
-        const d = b10Decompose(val), parts = [];
-        ['k', 'h', 'da', 'u'].forEach(u => {
-          if (d[u] > 0) {
-            const m = B10_META[u];
-            parts.push(`<strong>${d[u]}</strong> ${d[u] === 1 ? m.singular : m.plural}`);
-          }
-        });
-        return parts.join(' + ');
-      }
-
-      function b10BlockSvg(unit, size = 'md') {
-        if (unit === 'k') {
-          const wh = size === 'sm' ? 'w-7 h-7' : 'w-11 h-11';
-          return `<svg class="${wh}" viewBox="0 0 40 40"><polygon points="20,4 35,12 20,20 5,12" fill="#c084fc" stroke="#6b21a8" stroke-width="1.5"/><polygon points="5,12 20,20 20,36 5,28" fill="#9333ea" stroke="#6b21a8" stroke-width="1.5"/><polygon points="35,12 20,20 20,36 35,28" fill="#7e22ce" stroke="#581c87" stroke-width="1.5"/></svg>`;
-        }
-        if (unit === 'h') {
-          const wh = size === 'sm' ? 'w-6 h-6' : 'w-11 h-11';
-          return `<svg class="${wh}" viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="3" fill="#22c55e" stroke="#15803d" stroke-width="1.8"/><path d="M10 2V34 M18 2V34 M26 2V34 M2 10H34 M2 18H34 M2 26H34" stroke="#dcfce7" stroke-width="0.9" opacity="0.8"/></svg>`;
-        }
-        if (unit === 'da') {
-          const wh = size === 'sm' ? 'w-2.5 h-8' : 'w-4 h-11';
-          return `<svg class="${wh}" viewBox="0 0 14 42"><rect x="1.5" y="1.5" width="11" height="39" rx="2.5" fill="#f43f5e" stroke="#9f1239" stroke-width="1.4"/><path d="M2 9.5H12 M2 17.5H12 M2 25.5H12 M2 33.5H12" stroke="#ffe4e6" stroke-width="1"/></svg>`;
-        }
-        const wh = size === 'sm' ? 'w-3.5 h-3.5' : 'w-6 h-6';
-        return `<svg class="${wh}" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3.5" fill="#3b82f6" stroke="#1e40af" stroke-width="1.6"/></svg>`;
-      }
-
-      function b10SyncButtons() {
-        const setDis = (id, dis) => { const el = document.getElementById(id); if (el) el.disabled = b10Busy || dis; };
-        setDis('teo3div-b10-btn-div10', b10Value % 10 !== 0);
-        setDis('teo3div-b10-btn-div100', b10Value % 100 !== 0);
-        setDis('teo3div-b10-btn-div1000', b10Value % 1000 !== 0);
-        setDis('teo3div-b10-btn-mul10', b10Value * 10 > 9999);
-        setDis('teo3div-b10-btn-mul100', b10Value * 100 > 9999);
-        setDis('teo3div-b10-btn-mul1000', b10Value * 1000 > 9999);
-        const badge = document.getElementById('teo3div-b10-val-badge');
-        if (badge) badge.innerText = fmtIt(b10Value);
-        const inp = document.getElementById('teo3div-b10-inp');
-        if (inp && document.activeElement !== inp) inp.value = String(b10Value);
-      }
-
-      function b10ShowError(msg) {
-        const el = document.getElementById('teo3div-b10-error');
-        if (!el) return;
-        if (!msg) { el.classList.add('hidden'); el.innerText = ''; }
-        else { el.innerText = msg; el.classList.remove('hidden'); }
-      }
-
-      function b10RenderStatic(captionHtml) {
-        const blocks = b10GetBlocksList(b10Value);
-        const hdr = document.getElementById('teo3div-b10-header');
-        const grid = document.getElementById('teo3div-b10-grid');
-        const cap = document.getElementById('teo3div-b10-caption');
-        if (hdr) hdr.innerHTML = `<span class="font-cifre text-base">${fmtIt(b10Value)}</span> = ${b10DescribeDecomposition(b10Value)}`;
-        if (grid) {
-          grid.innerHTML = blocks.map(unit => {
-            const m = B10_META[unit];
-            return `<div class="teo3div-b10-slot p-2 rounded-2xl border-2 ${m.border} ${m.bg} flex items-center justify-center shadow-2xs teo3div-pop">${b10BlockSvg(unit, 'md')}</div>`;
-          }).join('');
-        }
-        if (cap) cap.innerHTML = captionHtml || `Premi <strong>÷ 10</strong>, <strong>÷ 100</strong> oppure <strong>× 10</strong> per vedere i blocchi trasformarsi!`;
-        b10SyncButtons();
-      }
-
-      window.teo3divB10SetValue = function(val) {
-        b10CancelRun();
-        b10ShowError('');
-        b10Value = Math.max(1, Math.min(9999, Math.round(val)));
-        const inp = document.getElementById('teo3div-b10-inp');
-        if (inp) inp.value = String(b10Value);
-        b10RenderStatic();
-      };
-
-      window.teo3divB10ApplyInput = function() {
-        const raw = parseInt(document.getElementById('teo3div-b10-inp')?.value, 10);
-        if (isNaN(raw) || raw < 1 || raw > 9999) {
-          b10ShowError('Inserisci un numero intero da 1 a 9.999 (es. 800, 240, 1200).');
-          return;
-        }
-        teo3divB10SetValue(raw);
-      };
-
-      function b10Sleep(ms, tk) {
-        return new Promise(resolve => setTimeout(() => resolve(tk === b10Token), ms));
-      }
-
-      async function b10AnimateDiv10Step(tk, stepIdx, totalSteps) {
-        if (b10Value % 10 !== 0) return false;
-        const startVal = b10Value, endVal = startVal / 10;
-        const blocks = b10GetBlocksList(startVal);
-        const stepPrefix = totalSteps > 1 ? `<strong>Passaggio ${stepIdx + 1} di ${totalSteps}:</strong> ` : '';
-        const hdr = document.getElementById('teo3div-b10-header');
-        const grid = document.getElementById('teo3div-b10-grid');
-        const cap = document.getElementById('teo3div-b10-caption');
-
-        if (hdr) hdr.innerHTML = `<span class="font-cifre text-base">${fmtIt(startVal)} ÷ 10</span> — Ogni blocco si scompone gradualmente in 10 parti`;
-        if (cap) cap.innerHTML = `${stepPrefix}Dividiamo <strong>${fmtIt(startVal)}</strong> per 10: ogni blocco si apre in <strong>10 pezzi</strong> della marca inferiore...`;
-        if (grid) grid.querySelectorAll('.teo3div-b10-slot').forEach(el => el.classList.add('teo3div-b10-splitting'));
-        if (!(await b10Sleep(950, tk))) return false;
-
-        if (grid) {
-          grid.innerHTML = blocks.map((unit, bIdx) => {
-            const nextUnit = B10_ORDER[B10_ORDER.indexOf(unit) - 1];
-            const toMeta = B10_META[nextUnit];
-            const pieceGridCls = nextUnit === 'da' ? 'flex items-center justify-center gap-0.5' : 'grid grid-cols-5 gap-0.5';
+          const basketsHtml = Array.from({ length: ripBaskets }, (_, bIdx) => {
+            const dots = Array.from({ length: ripRounds }, () =>
+              `<span class="w-3.5 h-3.5 rounded-full bg-slate-500 border border-slate-800 teo3div-pop"></span>`
+            ).join('');
             return `
-              <div class="teo3div-b10-slot p-1.5 rounded-2xl border-2 ${toMeta.border} ${toMeta.bg} flex flex-col items-center gap-1">
-                <div class="${pieceGridCls}">
-                  ${Array.from({ length: 10 }, (_, pIdx) => `<span id="tb10-p-${bIdx}-${pIdx}" class="teo3div-b10-piece teo3div-b10-appear" style="animation-delay:${pIdx * 115}ms;">${b10BlockSvg(nextUnit, 'sm')}</span>`).join('')}
-                </div>
+              <div class="bg-white rounded-xl border-2 border-slate-300 p-2 flex flex-col items-center gap-1 min-w-[76px]">
+                <span class="text-[11px] font-black font-display text-slate-900">Cestino ${bIdx + 1}</span>
+                <div class="min-h-[28px] flex flex-wrap justify-center gap-1">${dots || '<span class="text-[10px] text-slate-300 font-display">vuoto</span>'}</div>
+                <span class="text-[11px] font-cifre font-black text-slate-700">${ripRounds}</span>
               </div>
             `;
           }).join('');
-        }
-        if (!(await b10Sleep(2400, tk))) return false;
 
-        if (cap) cap.innerHTML = `Dividere per 10 significa tenere <strong>1 solo pezzo su 10</strong>: eliminiamo gli altri <strong>9</strong>!`;
-        for (let bIdx = 0; bIdx < blocks.length; bIdx++) {
-          for (let pIdx = 1; pIdx < 10; pIdx++) document.getElementById(`tb10-p-${bIdx}-${pIdx}`)?.classList.add('teo3div-b10-crossed');
-        }
-        if (!(await b10Sleep(1100, tk))) return false;
+          stage.innerHTML = `
+            <div class="text-xs sm:text-sm font-leggibile text-slate-700 text-center">
+              <strong>Ripartizione:</strong> distribuisci <strong>${ripTotal}</strong> caramelle in parti uguali in <strong>${ripBaskets}</strong> cestini!
+            </div>
+            <div class="flex items-center flex-wrap justify-center gap-1.5 text-xs font-cifre font-bold">
+              ${[[12,3],[14,3],[15,4]].map(([tot, bsk]) => `
+                <button type="button" onclick="teo3divSetRipPreset(${tot},${bsk})" class="px-2.5 py-1 rounded-lg border ${ripTotal === tot && ripBaskets === bsk ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">${tot} : ${bsk}</button>
+              `).join('')}
+            </div>
+            <div class="w-full rounded-xl border ${finished && remaining > 0 ? 'bg-amber-50 border-amber-400' : 'bg-white border-slate-200'} p-2 flex flex-col items-center gap-1">
+              <span class="text-[11px] font-black font-display ${finished && remaining > 0 ? 'text-amber-900' : 'text-slate-600'}">
+                ${finished && remaining > 0 ? `Resto: ${remaining} caramelle (non bastano per un altro giro di ${ripBaskets}!)` : `Sul tavolo restano: ${remaining} caramelle`}
+              </span>
+              <div class="flex flex-wrap justify-center gap-1.5 min-h-[20px]">${pileTokens || '<span class="text-xs text-emerald-700 font-bold font-display">Tutte distribuite! ✓</span>'}</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 w-full">${basketsHtml}</div>
+            <div class="flex items-center flex-wrap justify-center gap-1.5">
+              <button type="button" onclick="teo3divRipStep()" ${finished ? 'disabled' : ''} class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white text-xs font-black font-display shadow-xs">Distribuisci 1 giro ➔</button>
+              <button type="button" onclick="teo3divRipAll()" ${finished ? 'disabled' : ''} class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-45 text-white text-xs font-black font-display shadow-xs">Distribuisci tutto</button>
+              <button type="button" onclick="teo3divRipReset()" class="px-2.5 py-1 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold font-display">Azzera ↺</button>
+            </div>
+            <div class="text-sm font-cifre font-black text-slate-900 text-center">
+              ${ripTotal} : ${ripBaskets} = <span class="text-slate-700">${ripRounds}</span> in ogni cestino${finished && remaining > 0 ? ` • <span class="text-amber-700">resto ${remaining} (&lt; ${ripBaskets})</span>` : (finished ? ' • <span class="text-emerald-700">resto 0 ✓</span>' : '')}
+            </div>
+          `;
+        } else if (activeLab === 'conten') {
+          const maxGroups = Math.floor(conTotal / conSize);
+          const groupedCount = conGroups * conSize;
+          const remaining = conTotal - groupedCount;
+          const finished = conGroups >= maxGroups;
 
-        for (let bIdx = 0; bIdx < blocks.length; bIdx++) {
-          for (let pIdx = 1; pIdx < 10; pIdx++) document.getElementById(`tb10-p-${bIdx}-${pIdx}`)?.classList.add('teo3div-b10-vanish');
-        }
-        if (!(await b10Sleep(750, tk))) return false;
-
-        b10Value = endVal;
-        const pauseNote = (stepIdx < totalSteps - 1)
-          ? ` Siamo arrivati a <strong>${fmtIt(endVal)}</strong>: ora ripartiamo da qui per il prossimo ÷ 10!`
-          : ` <strong>${fmtIt(startVal)} ÷ 10 = ${fmtIt(endVal)}</strong>!`;
-        b10RenderStatic(`Avviciniamo i blocchi rimasti →${pauseNote}`);
-        return true;
-      }
-
-      async function b10AnimateMul10Step(tk, stepIdx, totalSteps) {
-        if (b10Value * 10 > 9999) return false;
-        const startVal = b10Value, endVal = startVal * 10;
-        const blocks = b10GetBlocksList(startVal);
-        const stepPrefix = totalSteps > 1 ? `<strong>Passaggio ${stepIdx + 1} di ${totalSteps}:</strong> ` : '';
-        const hdr = document.getElementById('teo3div-b10-header');
-        const grid = document.getElementById('teo3div-b10-grid');
-        const cap = document.getElementById('teo3div-b10-caption');
-
-        if (hdr) hdr.innerHTML = `<span class="font-cifre text-base">${fmtIt(startVal)} × 10</span> — Ogni blocco prepara 9 spazi vuoti per moltiplicarsi per 10`;
-        if (cap) cap.innerHTML = `${stepPrefix}Moltiplichiamo <strong>${fmtIt(startVal)}</strong> per 10: ogni blocco apre una casella con <strong>9 spazi vuoti</strong>.`;
-        if (grid) {
-          grid.innerHTML = blocks.map((unit, bIdx) => {
-            const fromMeta = B10_META[unit];
-            const pieceGridCls = unit === 'da' ? 'flex items-center justify-center gap-0.5' : 'grid grid-cols-5 gap-0.5';
-            const emptySlotCls = unit === 'da' ? 'w-2.5 h-8' : (unit === 'u' ? 'w-3.5 h-3.5' : 'w-6 h-6');
+          const groupsHtml = Array.from({ length: conGroups }, (_, gIdx) => {
+            const dots = Array.from({ length: conSize }, () =>
+              `<span class="w-3.5 h-3.5 rounded-full bg-emerald-500 border border-emerald-800"></span>`
+            ).join('');
             return `
-              <div id="tb10-mslot-${bIdx}" class="teo3div-b10-slot p-1.5 rounded-2xl border-2 border-dashed ${fromMeta.border} bg-white flex flex-col items-center gap-1">
-                <div class="${pieceGridCls}">
-                  <span class="teo3div-b10-piece">${b10BlockSvg(unit, 'sm')}</span>
-                  ${Array.from({ length: 9 }, (_, pIdx) => `<span id="tb10-m-${bIdx}-${pIdx + 1}" class="teo3div-b10-piece ${emptySlotCls} rounded border border-dashed border-slate-300 bg-slate-50/70"></span>`).join('')}
-                </div>
+              <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl px-2.5 py-1.5 flex flex-col items-center gap-1 teo3div-pop">
+                <span class="text-[10px] font-black font-display text-emerald-900">Gruppo ${gIdx + 1}</span>
+                <div class="flex gap-1">${dots}</div>
               </div>
             `;
           }).join('');
-        }
-        if (!(await b10Sleep(1400, tk))) return false;
 
-        if (cap) cap.innerHTML = `Compaiono gradualmente gli altri <strong>9 pezzi</strong> in ogni casella, fino ad averne <strong>10</strong>!`;
-        for (let bIdx = 0; bIdx < blocks.length; bIdx++) {
-          const unit = blocks[bIdx];
-          for (let pIdx = 1; pIdx < 10; pIdx++) {
-            const slot = document.getElementById(`tb10-m-${bIdx}-${pIdx}`);
-            if (slot) {
-              slot.className = 'teo3div-b10-piece teo3div-b10-appear';
-              slot.style.animationDelay = `${(pIdx - 1) * 120}ms`;
-              slot.innerHTML = b10BlockSvg(unit, 'sm');
-            }
-          }
-        }
-        if (!(await b10Sleep(2200, tk))) return false;
+          const remTokens = Array.from({ length: remaining }, () =>
+            `<span class="w-4 h-4 rounded-full ${finished && remaining > 0 ? 'bg-amber-400 border-amber-700 teo3div-pop' : 'bg-rose-500 border-rose-700'} border inline-block"></span>`
+          ).join('');
 
-        if (cap) cap.innerHTML = `I <strong>10 pezzi</strong> si uniscono insieme per formare il blocco della marca superiore...`;
-        for (let bIdx = 0; bIdx < blocks.length; bIdx++) document.getElementById(`tb10-mslot-${bIdx}`)?.classList.add('teo3div-b10-gathering');
-        if (!(await b10Sleep(950, tk))) return false;
+          stage.innerHTML = `
+            <div class="text-xs sm:text-sm font-leggibile text-slate-700 text-center">
+              <strong>Contenenza:</strong> con <strong>${conTotal}</strong> caramelle, quanti sacchetti da <strong>${conSize}</strong> puoi riempire?
+            </div>
+            <div class="flex items-center flex-wrap justify-center gap-1.5 text-xs font-cifre font-bold">
+              ${[[12,4],[14,4],[18,5]].map(([tot, sz]) => `
+                <button type="button" onclick="teo3divSetConPreset(${tot},${sz})" class="px-2.5 py-1 rounded-lg border ${conTotal === tot && conSize === sz ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">${tot} : ${sz}</button>
+              `).join('')}
+            </div>
+            <div class="w-full bg-white rounded-xl border border-slate-200 p-2 flex flex-wrap justify-center gap-2 min-h-[58px] items-center">
+              ${groupsHtml || '<span class="text-xs text-slate-400 font-display">Nessun sacchetto ancora formato</span>'}
+            </div>
+            <div class="w-full rounded-xl border ${finished && remaining > 0 ? 'bg-amber-50 border-amber-400' : 'bg-white border-slate-200'} p-2 flex flex-col items-center gap-1">
+              <span class="text-[11px] font-black font-display ${finished && remaining > 0 ? 'text-amber-900' : 'text-slate-600'}">
+                ${finished && remaining > 0 ? `Resto: ${remaining} caramelle (non bastano per un sacchetto da ${conSize}!)` : `Caramelle rimaste libere: ${remaining}`}
+              </span>
+              <div class="flex flex-wrap justify-center gap-1.5 min-h-[20px]">${remTokens || '<span class="text-xs text-emerald-700 font-bold font-display">Tutte nei sacchetti! ✓</span>'}</div>
+            </div>
+            <div class="flex items-center flex-wrap justify-center gap-1.5">
+              <button type="button" onclick="teo3divConStep()" ${finished ? 'disabled' : ''} class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white text-xs font-black font-display shadow-xs">Forma 1 gruppo da ${conSize} ➔</button>
+              <button type="button" onclick="teo3divConAll()" ${finished ? 'disabled' : ''} class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-45 text-white text-xs font-black font-display shadow-xs">Forma tutti</button>
+              <button type="button" onclick="teo3divConReset()" class="px-2.5 py-1 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold font-display">Azzera ↺</button>
+            </div>
+            <div class="text-sm font-cifre font-black text-slate-900 text-center">
+              ${conTotal} : ${conSize} = <span class="text-emerald-700">${conGroups}</span> gruppi${finished && remaining > 0 ? ` • <span class="text-amber-700">resto ${remaining}</span>` : (finished ? ' • <span class="text-emerald-700">resto 0 ✓</span>' : '')}
+            </div>
+          `;
+        } else {
+          const result = p10Base / p10Div;
+          const rStr = String(result).padStart(4, ' ');
+          const cols = ['k', 'h', 'da', 'u'];
+          const zerosRemoved = p10Div === 10 ? 1 : (p10Div === 100 ? 2 : (p10Div === 1000 ? 3 : 0));
 
-        b10Value = endVal;
-        const nextBlocks = b10GetBlocksList(endVal);
-        if (hdr) hdr.innerHTML = `<span class="font-cifre text-base">${fmtIt(endVal)}</span> = ${b10DescribeDecomposition(endVal)}`;
-        if (grid) {
-          grid.innerHTML = nextBlocks.map(unit => {
-            const toMeta = B10_META[unit];
-            return `<div class="teo3div-b10-slot p-2 rounded-2xl border-2 ${toMeta.border} ${toMeta.bg} flex items-center justify-center shadow-2xs teo3div-b10-merge">${b10BlockSvg(unit, 'md')}</div>`;
+          const cells = cols.map((col, idx) => {
+            const ch = rStr[idx];
+            const cls = ch !== ' '
+              ? (zerosRemoved > 0 ? 'bg-emerald-100 border-emerald-500 text-emerald-950 teo3div-slide-right' : 'bg-slate-100 border-slate-400 text-slate-950')
+              : 'bg-white border-slate-200 text-slate-300';
+            return `
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-[11px] font-black font-display text-slate-500">${col}</span>
+                <div class="w-11 h-11 rounded-xl border-2 ${cls} flex items-center justify-center font-cifre font-black text-xl">${ch === ' ' ? '·' : ch}</div>
+              </div>
+            `;
           }).join('');
+
+          const invA = Math.round(18 * invMult);
+          const invB = Math.round(6 * invMult);
+
+          stage.innerHTML = `
+            <div class="text-xs sm:text-sm font-leggibile text-slate-700 text-center">
+              Scegli un numero e dividilo per <strong>10, 100 o 1.000</strong>: guarda le cifre scorrere a destra!
+            </div>
+            <div class="flex items-center flex-wrap justify-center gap-1.5 text-xs font-cifre font-bold">
+              <span class="font-display text-slate-600 mr-1">Numero:</span>
+              ${[4000, 3500, 2400, 1200].map(n => `
+                <button type="button" onclick="teo3divSetP10Base(${n})" class="px-2.5 py-1 rounded-lg border ${p10Base === n ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">${fmtIt(n)}</button>
+              `).join('')}
+            </div>
+            <div class="flex items-center justify-center gap-2">${cells}</div>
+            <div class="flex items-center flex-wrap justify-center gap-1.5 text-xs font-display font-black">
+              ${[1, 10, 100, 1000].filter(d => p10Base % d === 0).map(d => `
+                <button type="button" onclick="teo3divSetP10Div(${d})" class="px-3 py-1 rounded-xl border ${p10Div === d ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white text-indigo-900 border-indigo-300'}">${d === 1 ? '÷ 1 (partenza)' : '÷ ' + fmtIt(d)}</button>
+              `).join('')}
+            </div>
+            <div class="text-base font-cifre font-black text-slate-900">
+              ${fmtIt(p10Base)} : ${fmtIt(p10Div)} = <span class="text-emerald-700">${fmtIt(result)}</span>
+              ${showAids && zerosRemoved > 0 ? `<span class="text-xs font-display font-bold text-amber-800 ml-1">(${zerosRemoved} ${zerosRemoved === 1 ? 'posto' : 'posti'} a destra)</span>` : ''}
+            </div>
+            <div class="w-full bg-white rounded-xl border border-amber-300 p-2.5 flex flex-col items-center gap-1.5">
+              <div class="text-xs font-leggibile text-slate-800 text-center">
+                <strong>Proprietà invariantiva:</strong> <span class="font-cifre font-black text-indigo-900">${invA} : ${invB} = 3</span>
+              </div>
+              <div class="flex items-center flex-wrap justify-center gap-1.5 text-[11px] font-display font-bold">
+                <button type="button" onclick="teo3divSetInv(0.5)" class="px-2.5 py-1 rounded-lg border ${invMult === 0.5 ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-amber-50 text-amber-950 border-amber-300'}">Dividi entrambi : 2 (9 : 3)</button>
+                <button type="button" onclick="teo3divSetInv(2)" class="px-2.5 py-1 rounded-lg border ${invMult === 2 ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-amber-50 text-amber-950 border-amber-300'}">Moltiplica entrambi × 2 (36 : 12)</button>
+                <button type="button" onclick="teo3divSetInv(1)" class="px-2 py-1 rounded-lg border bg-slate-100 text-slate-700 border-slate-300">Partenza ↺</button>
+              </div>
+            </div>
+          `;
         }
-        if (cap) {
-          const pauseNote = (stepIdx < totalSteps - 1)
-            ? ` Siamo arrivati a <strong>${fmtIt(endVal)}</strong>: ora ripartiamo da qui per il prossimo × 10!`
-            : ` Otteniamo <strong>${fmtIt(startVal)} × 10 = ${fmtIt(endVal)}</strong>!`;
-          cap.innerHTML = `Ecco il cambio di marca completato!${pauseNote}`;
-        }
-        b10SyncButtons();
-        return true;
       }
 
-      window.teo3divB10RunOp = async function(dir, times) {
-        if (b10Busy) return;
-        const tk = ++b10Token;
-        b10Busy = true;
-        b10ShowError('');
-        b10SyncButtons();
-        const initialVal = b10Value, factor = Math.pow(10, times), opSym = dir === 'div' ? '÷' : '×';
+      window.teo3divSelectLab = function(t) { activeLab = t; renderLab(); };
+      window.teo3divSetRipPreset = function(tot, bsk) { ripTotal = tot; ripBaskets = bsk; ripRounds = 0; renderLab(); };
+      window.teo3divRipStep = function() { if (ripRounds < Math.floor(ripTotal / ripBaskets)) { ripRounds++; renderLab(); } };
+      window.teo3divRipAll = function() { ripRounds = Math.floor(ripTotal / ripBaskets); renderLab(); };
+      window.teo3divRipReset = function() { ripRounds = 0; renderLab(); };
 
-        for (let step = 0; step < times; step++) {
-          const ok = dir === 'div'
-            ? await b10AnimateDiv10Step(tk, step, times)
-            : await b10AnimateMul10Step(tk, step, times);
-          if (!ok || tk !== b10Token) return;
-          if (step < times - 1) {
-            if (!(await b10Sleep(2100, tk))) return;
-          }
-        }
-        if (tk !== b10Token) return;
-        b10Busy = false;
-        b10SyncButtons();
-        const cap = document.getElementById('teo3div-b10-caption');
-        if (cap && times > 1) {
-          cap.innerHTML = `Fatto! <strong>${fmtIt(initialVal)} ${opSym} ${fmtIt(factor)} = ${fmtIt(b10Value)}</strong> (${b10DescribeDecomposition(b10Value)}) ✓`;
-        }
-      };
+      window.teo3divSetConPreset = function(tot, sz) { conTotal = tot; conSize = sz; conGroups = 0; renderLab(); };
+      window.teo3divConStep = function() { if (conGroups < Math.floor(conTotal / conSize)) { conGroups++; renderLab(); } };
+      window.teo3divConAll = function() { conGroups = Math.floor(conTotal / conSize); renderLab(); };
+      window.teo3divConReset = function() { conGroups = 0; renderLab(); };
 
-      window.teo3divSetInv = function(m) {
-        invMult = m;
-        const a = Math.round(18 * invMult), b = Math.round(6 * invMult);
-        const lbl = document.getElementById('teo3div-inv-label');
-        if (lbl) lbl.innerHTML = `<strong>Proprietà invariantiva:</strong> <span class="font-cifre font-black text-indigo-900">${a} : ${b} = 3</span>`;
-        const bH = document.getElementById('teo3div-inv-btn-half');
-        const bD = document.getElementById('teo3div-inv-btn-dbl');
-        if (bH) bH.className = invMult === 0.5 ? 'px-2.5 py-1 rounded-lg border bg-amber-500 text-slate-950 border-amber-600' : 'px-2.5 py-1 rounded-lg border bg-white text-amber-950 border-amber-300 hover:bg-amber-100';
-        if (bD) bD.className = invMult === 2 ? 'px-2.5 py-1 rounded-lg border bg-amber-500 text-slate-950 border-amber-600' : 'px-2.5 py-1 rounded-lg border bg-white text-amber-950 border-amber-300 hover:bg-amber-100';
-      };
+      window.teo3divSetP10Base = function(n) { p10Base = n; if (p10Base % p10Div !== 0) p10Div = 10; renderLab(); };
+      window.teo3divSetP10Div = function(d) { p10Div = d; renderLab(); };
+      window.teo3divSetInv = function(m) { invMult = m; renderLab(); };
 
-      /* ===================================================================== */
-      /* SEZIONE 5: VOCE REGOLA D'ORO AGGIORNATA                               */
-      /* ===================================================================== */
+      /* ---------------- SEZIONE 2: VOCE REGOLA D'ORO ---------------- */
       window.teo3divSpeakRule = function() {
         cancelPlayback();
-        const ruleText = 'La regola d’oro della divisione. La divisione ha una doppia anima: ripartizione, quando distribuiamo in parti uguali, e contenenza, quando formiamo gruppi uguali. I termini sono dividendo e divisore, il risultato è il quoto o quoziente. Il resto deve essere sempre più piccolo del divisore. Un numero diviso uno resta uguale; zero diviso qualsiasi numero fa zero; dividere per zero è impossibile. Per la proprietà invariantiva, dividendo o moltiplicando entrambi i termini per lo stesso numero, il risultato non cambia. Dividendo per dieci, cento o mille, le cifre scorrono a destra di uno, due o tre posti. In colonna partiamo sempre da sinistra, e controlliamo con la prova: quoziente per divisore, più eventuale resto, uguale dividendo.';
+        const ruleText = 'La regola d’oro della divisione. I termini si chiamano dividendo e divisore; il risultato si chiama quoto o quoziente. Il resto deve essere sempre più piccolo del divisore. Un numero diviso uno rimane uguale; zero diviso qualsiasi numero fa zero; dividere per zero è impossibile. Per la proprietà invariantiva, dividendo o moltiplicando entrambi i termini per lo stesso numero, il risultato non cambia. Per dividere per dieci, cento o mille, le cifre scorrono a destra togliendo gli zeri. In colonna partiamo sempre da sinistra, e controlliamo con la prova: quoziente per divisore, più eventuale resto, uguale dividendo.';
         const btn = document.getElementById('teo3div-rule-voice-btn');
         if (window.Quaderno && typeof window.Quaderno.speak === 'function') {
           window.Quaderno.speak(ruleText, btn, null);
         }
       };
 
-      /* ===================================================================== */
-      /* SEZIONE 3: ANIMAZIONE DIVISIONE IN COLONNA (NUOVA VERSIONE SNELLA)    */
-      /* ===================================================================== */
+      /* ---------------- SEZIONE 3: ANIMAZIONE DIVISIONE IN COLONNA ---------------- */
       function computeDivisionParsed(dividend, divisor) {
         const s = String(dividend);
         const len = s.length;
@@ -12105,14 +11472,14 @@
         const topIndices = Array.from({ length: firstSpan }, (_, i) => i);
         if (firstSpan === 2) {
           pushSnap(
-            `Partiamo da sinistra: ${artIlHtml(divisor)} ${artNelHtml(s[0])} non ci sta, quindi prendiamo le prime 2 cifre: <strong>${dSteps[0].curVal}</strong>.`,
-            `Partiamo da sinistra. ${capFirst(artIl(divisor))} ${artNel(s[0])} non ci sta, quindi prendiamo le prime 2 cifre: ${dSteps[0].curVal}.`,
+            `${capFirst(artIlHtml(divisor))} ${artNelHtml(s[0])} non ci sta: prendiamo insieme le prime due cifre, <strong>${dSteps[0].curVal}</strong>!`,
+            `Partiamo da sinistra! ${capFirst(artIl(divisor))} ${artNel(s[0])} non ci sta, quindi prendiamo insieme le prime due cifre: ${dSteps[0].curVal}.`,
             { glowTopCols: topIndices, glowDivisor: true }
           );
         } else {
           pushSnap(
-            `Partiamo da sinistra e prendiamo la prima cifra: <strong>${dSteps[0].curVal}</strong>.`,
-            `Partiamo da sinistra e prendiamo la prima cifra: ${dSteps[0].curVal}.`,
+            `Prendiamo la prima cifra: ${artIlHtml(divisor)} ${artNelHtml(dSteps[0].curVal)} quante volte ci sta?`,
+            `Partiamo da sinistra! ${capFirst(artIl(divisor))} ${artNel(dSteps[0].curVal)} quante volte ci sta?`,
             { glowTopCols: topIndices, glowDivisor: true }
           );
         }
@@ -12120,74 +11487,71 @@
         for (let sIdx = 0; sIdx < dSteps.length; sIdx++) {
           const st = dSteps[sIdx];
           const isExact = st.prod === st.curVal;
-          const nextQ = (!isExact && st.qDigit < 9) ? (st.qDigit + 1) : null;
+          const shouldCheckNext = !isExact && st.qDigit < 9;
+          const nextQ = shouldCheckNext ? st.qDigit + 1 : null;
+          const nextProd = nextQ !== null ? divisor * nextQ : null;
+
           const qNext = cur.qShown.slice();
           qNext[sIdx] = st.qDigit;
 
-          const prevHasRem = sIdx > 0 && dSteps[sIdx - 1].rem > 0;
-          pushSnap(
-            `${capFirst(artIlHtml(divisor))} ${artNelHtml(st.curVal)} ci sta <strong>${st.qDigit}</strong> ${st.qDigit === 1 ? 'volta' : 'volte'}.`,
-            `${capFirst(artIl(divisor))} ${artNel(st.curVal)} ci sta ${st.qDigit} ${st.qDigit === 1 ? 'volta' : 'volte'}.`,
-            {
-              qShown: qNext,
-              glowTopCols: sIdx === 0 ? topIndices : [],
-              glowDivisor: true,
-              glowQIdx: sIdx,
-              glowProdIdx: null,
-              glowRemIdx: prevHasRem ? sIdx - 1 : null,
-              glowDownIdx: sIdx > 0 ? sIdx - 1 : null,
-              tblOk: st.qDigit,
-              tblReject: nextQ
-            }
-          );
+          if (isExact) {
+            pushSnap(
+              `<strong>${divisor} × ${st.qDigit}</strong> fa <strong>${st.prod}</strong>, è esatto! Scriviamo <strong>${st.qDigit}</strong> nel quoziente.`,
+              `${divisor} per ${st.qDigit} fa ${st.prod}, è esatto! Quindi scriviamo ${st.qDigit} nel quoziente.`,
+              { qShown: qNext, glowTopCols: sIdx === 0 ? topIndices : [], glowDivisor: true, glowQIdx: sIdx, glowProdIdx: null, glowRemIdx: null, glowDownIdx: sIdx > 0 ? sIdx - 1 : null, tblOk: st.qDigit, tblReject: null }
+            );
+          } else if (st.qDigit === 9) {
+            pushSnap(
+              `<strong>${divisor} × 9</strong> fa <strong>${st.prod}</strong>, ${st.prod} va bene (9 è la cifra massima): scriviamo <strong>9</strong> nel quoziente!`,
+              `${divisor} per 9 fa ${st.prod}, ${st.prod} va bene: ci fermiamo a 9 e scriviamo 9 nel quoziente!`,
+              { qShown: qNext, glowTopCols: sIdx === 0 ? topIndices : [], glowDivisor: true, glowQIdx: sIdx, glowProdIdx: null, glowRemIdx: null, glowDownIdx: sIdx > 0 ? sIdx - 1 : null, tblOk: 9, tblReject: null }
+            );
+          } else {
+            pushSnap(
+              `<strong>${divisor} × ${st.qDigit}</strong> fa <strong>${st.prod}</strong>, va bene. <strong>${divisor} × ${nextQ}</strong> fa <strong>${nextProd}</strong>, supera ${artIlHtml(st.curVal)}: scartiamo ${artIlHtml(nextQ)} e scriviamo <strong>${st.qDigit}</strong> nel quoziente!`,
+              `${divisor} per ${st.qDigit} fa ${st.prod}, ${st.prod} va bene. ${divisor} per ${nextQ} fa ${nextProd}, ${nextProd} supera ${artIl(st.curVal)}: scartiamo ${artIl(nextQ)} e scriviamo ${st.qDigit} nel quoziente!`,
+              { qShown: qNext, glowTopCols: sIdx === 0 ? topIndices : [], glowDivisor: true, glowQIdx: sIdx, glowProdIdx: null, glowRemIdx: null, glowDownIdx: sIdx > 0 ? sIdx - 1 : null, tblOk: st.qDigit, tblReject: nextQ }
+            );
+          }
 
           const pNext = cur.prodShown.slice();
           pNext[sIdx] = true;
           pushSnap(
-            `<strong>${divisor} × ${st.qDigit}</strong> fa <strong>${st.prod}</strong>. Lo scriviamo sotto ${artAlHtml(st.curVal)}.`,
-            `${divisor} per ${st.qDigit} fa ${st.prod}. Lo scriviamo sotto ${artAl(st.curVal)}.`,
+            `Moltiplichiamo: <strong>${divisor} × ${st.qDigit} = ${st.prod}</strong>, e lo scriviamo sotto.`,
+            `Ora moltiplichiamo: ${divisor} per ${st.qDigit} fa ${st.prod}, e lo scriviamo sotto.`,
             { prodShown: pNext, glowTopCols: [], glowDivisor: true, glowQIdx: sIdx, glowProdIdx: sIdx, glowRemIdx: null, glowDownIdx: null, tblOk: st.qDigit, tblReject: null }
           );
 
           const rNext = cur.remShown.slice();
           rNext[sIdx] = true;
+          pushSnap(
+            `Sottrazione: <strong>${st.curVal} − ${st.prod} = ${st.rem}</strong>.`,
+            `Adesso facciamo la sottrazione: ${st.curVal} meno ${st.prod} fa ${st.rem}.`,
+            { remShown: rNext, glowTopCols: [], glowDivisor: false, glowQIdx: null, glowProdIdx: sIdx, glowRemIdx: sIdx, glowDownIdx: null, tblOk: null, tblReject: null }
+          );
+
           if (st.hasNext) {
             const dNext = cur.downShown.slice();
             dNext[sIdx] = true;
             pushSnap(
-              `<strong>${st.curVal} − ${st.prod} = ${st.rem}</strong>. Abbassiamo ${artIlHtml(st.bringDownDigit)} accanto ${artAlHtml(st.rem)} e otteniamo <strong>${st.nextCurVal}</strong>.`,
-              `${st.curVal} meno ${st.prod} fa ${st.rem}. Abbassiamo ${artIl(st.bringDownDigit)} accanto ${artAl(st.rem)} e otteniamo ${st.nextCurVal}.`,
-              { remShown: rNext, downShown: dNext, glowTopCols: [st.bringDownCol], glowDivisor: false, glowQIdx: null, glowProdIdx: null, glowRemIdx: sIdx, glowDownIdx: sIdx, tblOk: null, tblReject: null }
-            );
-          } else {
-            const endHtml = st.rem === 0
-              ? `<strong>${st.curVal} − ${st.prod} = 0</strong>. Non ci sono altre cifre da abbassare: la divisione è esatta.`
-              : `<strong>${st.curVal} − ${st.prod} = ${st.rem}</strong>. Non ci sono altre cifre da abbassare, quindi <strong>${st.rem}</strong> è il nostro resto.`;
-            const endSpeech = st.rem === 0
-              ? `${st.curVal} meno ${st.prod} fa 0. Non ci sono altre cifre da abbassare: la divisione è esatta.`
-              : `${st.curVal} meno ${st.prod} fa ${st.rem}. Non ci sono altre cifre da abbassare, quindi ${st.rem} è il nostro resto.`;
-            pushSnap(
-              endHtml,
-              endSpeech,
-              { remShown: rNext, glowTopCols: [], glowDivisor: false, glowQIdx: null, glowProdIdx: null, glowRemIdx: sIdx, glowDownIdx: null, tblOk: null, tblReject: null }
+              `Abbassiamo ${artIlHtml(st.bringDownDigit)} accanto ${artAlHtml(st.rem)}: ora abbiamo <strong>${st.nextCurVal}</strong>!`,
+              `Abbassiamo ${artIl(st.bringDownDigit)} accanto ${artAl(st.rem)}: ora abbiamo ${st.nextCurVal}!`,
+              { downShown: dNext, glowTopCols: [st.bringDownCol], glowDivisor: false, glowQIdx: null, glowProdIdx: null, glowRemIdx: sIdx, glowDownIdx: sIdx, tblOk: null, tblReject: null }
             );
           }
         }
 
-        const prodCheck = quotient * divisor;
-        if (remainder === 0) {
-          pushSnap(
-            `Il risultato è <strong>${fmtIt(quotient)}</strong>. La prova conferma: <strong>${fmtIt(quotient)} × ${divisor} = ${fmtIt(dividend)}</strong> ✓`,
-            `Il risultato è ${quotient}. La prova conferma: ${quotient} per ${divisor} fa ${dividend}.`,
-            { glowTopCols: [], glowDivisor: false, glowQIdx: null, glowProdIdx: null, glowRemIdx: null, glowDownIdx: null, tblOk: null, tblReject: null, verifyOk: true }
-          );
-        } else {
-          pushSnap(
-            `Il risultato è <strong>${fmtIt(quotient)}</strong> con il resto di <strong>${remainder}</strong>. La prova conferma: <strong>${fmtIt(quotient)} × ${divisor} = ${fmtIt(prodCheck)}</strong> + <strong>${remainder}</strong> di resto = <strong>${fmtIt(dividend)}</strong> ✓`,
-            `Il risultato è ${quotient} con il resto di ${remainder}. La prova conferma: ${quotient} per ${divisor} fa ${prodCheck}, più ${remainder} di resto fa ${dividend}.`,
-            { glowTopCols: [], glowDivisor: false, glowQIdx: null, glowProdIdx: null, glowRemIdx: null, glowDownIdx: null, tblOk: null, tblReject: null, verifyOk: true }
-          );
-        }
+        const rTxt = remainder === 0 ? 'senza resto' : `con resto <strong>${remainder}</strong>`;
+        const provaText = remainder === 0
+          ? `${fmtIt(quotient)} × ${divisor} = ${fmtIt(dividend)} ✓`
+          : `(${fmtIt(quotient)} × ${divisor}) + ${remainder} = ${fmtIt(dividend)} ✓`;
+        pushSnap(
+          `<strong>Calcolo completato!</strong> ${fmtIt(dividend)} : ${divisor} = <strong>${fmtIt(quotient)}</strong> ${rTxt} • Prova: <strong>${provaText}</strong>`,
+          remainder === 0
+            ? `Non ci sono più cifre da abbassare: il risultato è ${quotient} esatto! La prova conferma: ${quotient} per ${divisor} fa ${dividend}.`
+            : `Non ci sono più cifre da abbassare: il risultato è ${quotient} con il resto di ${remainder}! La prova conferma: ${quotient} per ${divisor} più ${remainder} fa ${dividend}.`,
+          { glowTopCols: [], glowDivisor: false, glowQIdx: null, glowProdIdx: null, glowRemIdx: null, glowDownIdx: null, tblOk: null, tblReject: null, verifyOk: true }
+        );
 
         return list;
       }
@@ -12199,8 +11563,8 @@
         const { parsed, qShown, prodShown, remShown, downShown, glowTopCols, glowDivisor, glowQIdx, glowProdIdx, glowRemIdx, glowDownIdx, tblOk, tblReject, verifyOk } = st;
         const { dividend, divisor, len, places, firstSpan, steps: dSteps, quotient, remainder } = parsed;
         const s = String(dividend);
-        const colStyle = `grid-template-columns: repeat(${len}, var(--teo3div-cell, 2.05rem));`;
-        const qStyle = `grid-template-columns: repeat(${dSteps.length}, var(--teo3div-cell, 2.05rem));`;
+        const colStyle = `grid-template-columns: repeat(${len}, var(--teo3div-cell, 1.95rem));`;
+        const qStyle = `grid-template-columns: repeat(${dSteps.length}, var(--teo3div-cell, 1.95rem));`;
 
         let ladderHtml = '';
         dSteps.forEach((step, sIdx) => {
@@ -12233,17 +11597,21 @@
           ladderHtml += `
             <div class="flex items-center">
               <span class="w-3.5 sm:w-4 text-center text-xs font-black text-slate-500">${prodShown[sIdx] ? '−' : ''}</span>
-              <div class="grid gap-0.5 sm:gap-1 text-center text-base sm:text-lg" style="${colStyle}">${prodCells}</div>
+              <div class="grid gap-0.5 sm:gap-1 text-center text-base sm:text-lg" style="${colStyle}">
+                ${prodCells}
+              </div>
             </div>
             <div class="flex items-center">
               <span class="w-3.5 sm:w-4"></span>
-              <div class="grid gap-0.5 sm:gap-1 border-t-2 ${prodShown[sIdx] ? 'border-slate-700' : 'border-transparent'} pt-1" style="${colStyle}">${remCells}</div>
+              <div class="grid gap-0.5 sm:gap-1 border-t-2 ${prodShown[sIdx] ? 'border-slate-700' : 'border-transparent'} pt-1" style="${colStyle}">
+                ${remCells}
+              </div>
             </div>
           `;
         });
 
         const divisionLayoutHtml = `
-          <div data-keep-color="true" class="teo3div-col-cell-w inline-flex items-start font-cifre text-base font-bold bg-slate-50/75 rounded-2xl border border-slate-200 px-2.5 sm:px-4 py-2.5 max-w-full overflow-x-auto">
+          <div data-keep-color="true" class="teo3div-col-cell-w inline-flex items-start font-cifre text-base font-bold bg-slate-50/75 rounded-2xl border border-slate-200 px-2 sm:px-3 py-2.5 max-w-full overflow-x-auto">
             <div class="flex flex-col pr-2 sm:pr-2.5">
               ${showAids ? `
                 <div class="flex items-center">
@@ -12271,13 +11639,13 @@
               ${ladderHtml}
             </div>
 
-            <div class="flex flex-col border-l-[3px] border-slate-800 pl-2 sm:pl-3 pt-2">
+            <div class="flex flex-col border-l-[3px] border-slate-800 pl-2 sm:pl-2.5 pt-2">
               <div class="flex items-center justify-center gap-1.5 sm:gap-2 border-b-[3px] border-slate-800 pb-1.5 mb-2">
                 <span class="text-sm text-slate-500 font-display">:</span>
                 <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 text-lg sm:text-xl font-black text-slate-900 ${glowDivisor ? 'teo3div-sync-glow' : ''}">${divisor}</span>
               </div>
               <div class="grid gap-0.5 sm:gap-1 text-center" style="${qStyle}">
-                ${dSteps.map((_, sIdx) => {
+                ${dSteps.map((step, sIdx) => {
                   const val = qShown[sIdx];
                   const isGlow = glowQIdx === sIdx || verifyOk;
                   return `<div class="w-6 h-8 sm:w-8 sm:h-9 mx-auto rounded-lg border-2 ${val !== null ? 'border-slate-500 bg-white text-slate-700' : 'border-dashed border-slate-300 bg-white/70 text-slate-300'} flex items-center justify-center text-base sm:text-lg font-black ${isGlow && val !== null ? 'teo3div-sync-glow teo3div-pop' : ''}">${val !== null ? val : ''}</div>`;
@@ -12390,9 +11758,12 @@
           syncRegiaButtons();
           await speakStepText(steps[i].speech, token);
           if (runId !== token || !isAuto) return;
-          await new Promise(r => setTimeout(r, config.autoStepPauseMs || 750));
+          await new Promise(r => setTimeout(r, config.autoStepPauseMs || 900));
         }
-        if (runId === token) { isAuto = false; syncRegiaButtons(); }
+        if (runId === token) {
+          isAuto = false;
+          syncRegiaButtons();
+        }
       }
 
       function rebuildExample(speakFirst) {
@@ -12406,23 +11777,41 @@
         }
       }
 
-      window.teo3divPrevStep = function() { if (currentStepIdx > 0) { cancelPlayback(); renderStep(currentStepIdx - 1, true); } };
-      window.teo3divNextStep = function() { if (currentStepIdx < steps.length - 1) { cancelPlayback(); renderStep(currentStepIdx + 1, true); } };
-      window.teo3divGoToStep = function(idx) { cancelPlayback(); renderStep(idx, true); };
+      window.teo3divPrevStep = function() {
+        if (currentStepIdx <= 0) return;
+        cancelPlayback();
+        renderStep(currentStepIdx - 1, true);
+      };
+      window.teo3divNextStep = function() {
+        if (currentStepIdx >= steps.length - 1) return;
+        cancelPlayback();
+        renderStep(currentStepIdx + 1, true);
+      };
+      window.teo3divGoToStep = function(idx) {
+        cancelPlayback();
+        renderStep(idx, true);
+      };
       window.teo3divToggleAuto = function() {
         if (isAuto) { cancelPlayback(); return; }
-        playAutoLoop(currentStepIdx >= steps.length - 1 ? 0 : currentStepIdx);
+        const start = currentStepIdx >= steps.length - 1 ? 0 : currentStepIdx;
+        playAutoLoop(start);
       };
-      window.teo3divReplay = function() { cancelPlayback(); playAutoLoop(0); };
+      window.teo3divReplay = function() {
+        cancelPlayback();
+        playAutoLoop(0);
+      };
       window.teo3divToggleVoiceAll = function() {
         cancelPlayback();
-        const full = steps.map(s => s.speech).join(' ');
+        const full = steps.map((s, i) => `Passo ${i + 1}. ${s.speech}`).join(' ');
         if (window.Quaderno && typeof window.Quaderno.speak === 'function') {
           window.Quaderno.speak(full, document.getElementById('teo3div-btn-voice-toggle'), document.getElementById('teo3div-btn-voice-stop'));
         }
       };
       window.teo3divStopVoice = function() { cancelPlayback(); };
-      window.teo3divToggleHint = function() { document.getElementById('teo3div-fumetto-hint')?.classList.toggle('hidden'); };
+      window.teo3divToggleHint = function() {
+        const el = document.getElementById('teo3div-fumetto-hint');
+        if (el) el.classList.toggle('hidden');
+      };
 
       window.teo3divApplyParams = function() {
         const errEl = document.getElementById('teo3div-param-error');
@@ -12441,22 +11830,20 @@
         if (dIn) dIn.value = fmtIt(dVal);
         if (vIn) vIn.value = String(vVal);
         curParams = { dividend: dVal, divisor: vVal };
-        rebuildExample(true);
+        rebuildExample(false);
       };
-
       window.teo3divSetPreset = function(dVal, vVal) {
         const dIn = document.getElementById('teo3div-inp-dividend');
         const vIn = document.getElementById('teo3div-inp-divisor');
         if (dIn) dIn.value = fmtIt(dVal);
         if (vIn) vIn.value = String(vVal);
-        document.getElementById('teo3div-param-error')?.classList.add('hidden');
+        const errEl = document.getElementById('teo3div-param-error');
+        if (errEl) errEl.classList.add('hidden');
         curParams = { dividend: dVal, divisor: vVal };
-        rebuildExample(true);
+        rebuildExample(false);
       };
 
-      /* ===================================================================== */
-      /* SEZIONE 4: MINI-CHECK                                                 */
-      /* ===================================================================== */
+      /* ---------------- SEZIONE 4: MINI-CHECK ---------------- */
       function renderQuiz() {
         const set = QUIZ_SETS[quizIdx % QUIZ_SETS.length];
         const interBox = document.getElementById('teo3div-quiz-interactive');
@@ -12478,7 +11865,7 @@
 
             const fb = chosen === undefined ? '' : (isCorrect
               ? `<div class="text-xs font-bold text-emerald-700 font-leggibile mt-1">✓ Bravo! ${item.explain}</div>`
-              : `<div class="text-xs font-bold text-rose-700 font-leggibile mt-1">Riprova: controlla la Teoria o la Regola d’Oro!</div>`);
+              : `<div class="text-xs font-bold text-rose-700 font-leggibile mt-1">Riprova: controlla la Regola d’Oro!</div>`);
 
             return `
               <div class="teo3div-box bg-white rounded-xl border border-purple-200 p-2.5 flex flex-col gap-1.5">
@@ -12514,12 +11901,17 @@
         }
       }
 
-      window.teo3divAnswerQuiz = function(qIdx, oIdx) { quizAnswers[qIdx] = oIdx; renderQuiz(); };
-      window.teo3divNewQuizSet = function() { quizIdx = (quizIdx + 1) % QUIZ_SETS.length; quizAnswers = {}; renderQuiz(); };
+      window.teo3divAnswerQuiz = function(qIdx, oIdx) {
+        quizAnswers[qIdx] = oIdx;
+        renderQuiz();
+      };
+      window.teo3divNewQuizSet = function() {
+        quizIdx = (quizIdx + 1) % QUIZ_SETS.length;
+        quizAnswers = {};
+        renderQuiz();
+      };
 
-      /* ===================================================================== */
-      /* VISTA, ZOOM, STAMPA A4                                                */
-      /* ===================================================================== */
+      /* ---------------- VISTA, ZOOM, STAMPA A4 ---------------- */
       window.setTeo3divFont = function(mode) {
         document.body.classList.remove('q-font-lexend', 'q-font-corsivo');
         document.body.classList.add(mode === 'lexend' ? 'q-font-lexend' : 'q-font-corsivo');
@@ -12556,19 +11948,48 @@
             ? 'px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 text-[11px] font-black font-display transition'
             : 'px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-[11px] font-black font-display transition';
         }
+        renderLab();
         renderDivisionStage(steps[currentStepIdx]);
       };
       window.teo3divTogglePrintPreview = function(enable) {
         const next = enable !== undefined ? !!enable : !document.body.classList.contains('teo3div-print-preview');
+        if (next) {
+          let bar = document.getElementById('teo3div-preview-bar');
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.id = 'teo3div-preview-bar';
+            bar.className = 'teo3div-preview-bar no-print w-full bg-slate-900 text-white px-3 items-center justify-between flex-nowrap gap-2 text-xs shadow-lg';
+            bar.innerHTML = '<div class="flex items-center gap-2 font-display min-w-0"><span class="font-black truncate">🖨️ Anteprima Stampa A4 — Raccoglitore ad anelli</span></div><div class="flex items-center gap-2 shrink-0"><button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm font-display whitespace-nowrap cursor-pointer shadow-sm">🖨️ Stampa ora A4</button><button type="button" onclick="teo3divTogglePrintPreview(false)" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs sm:text-sm font-display whitespace-nowrap cursor-pointer shadow-sm">✕ Chiudi anteprima</button></div>';
+          }
+          if (bar.parentElement !== document.body) {
+            document.body.appendChild(bar);
+          }
+        }
         document.body.classList.toggle('teo3div-print-preview', next);
-        if (next) window.scrollTo({ top: 0, behavior: 'smooth' });
+        const scroller = document.getElementById('quaderno-main-container') || document.querySelector('main');
+        if (scroller) { scroller.scrollTop = 0; scroller.scrollLeft = 0; }
+        window.scrollTo({ top: 0 });
       };
+      if (!window.__teo3divPrintEscBound) {
+        window.__teo3divPrintEscBound = true;
+        document.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Escape' && document.body.classList.contains('teo3div-print-preview')) {
+            ev.preventDefault();
+            window.teo3divTogglePrintPreview(false);
+          }
+        });
+      }
       window.teo3divJumpTo = function(id) {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
 
       function handleKey(e) {
+        if (e.key === 'Escape' && document.body.classList.contains('teo3div-print-preview')) {
+          e.preventDefault();
+          window.teo3divTogglePrintPreview(false);
+          return;
+        }
         const tag = (e.target && e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
         if (e.key === 'ArrowRight') { e.preventDefault(); window.teo3divNextStep(); }
@@ -12583,7 +12004,7 @@
         const sec4 = document.getElementById('teo3div-sec-4');
         if (sec4 && config.showMiniCheck === false) sec4.classList.add('hidden');
 
-        window.teo3divSelectLab('ripart');
+        renderLab();
         rebuildExample(false);
         renderQuiz();
         document.removeEventListener('keydown', handleKey);
@@ -12593,7 +12014,7 @@
       window.QUADERNO_CARDS[CARD_KEY] = {
         init,
         onShow: function() {},
-        onHide: function() { cancelPlayback(); },
+        onHide: function() { cancelPlayback(); document.body.classList.remove('teo3div-print-preview'); },
         nextRandom: function() { window.teo3divNewQuizSet(); }
       };
     })();
