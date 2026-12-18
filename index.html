@@ -259,7 +259,9 @@
     body.teo3div-print-preview #quaderno-desktop-tabs,
     body.teo3div-print-preview #arcade-bg-layer,
     body.teo3div-print-preview #arcade-hud-bar,
-    body.teo3div-print-preview #arcade-mobile-next-btn {
+    body.teo3div-print-preview #arcade-mobile-next-btn,
+    body.teo3div-print-preview section[data-card-key]:not([data-card-key="teo3_divisione_significati_colonna"]),
+    body.teo3div-print-preview #quaderno-home-screen {
       display: none !important;
     }
     body.teo3div-print-preview .q-print-only {
@@ -273,7 +275,7 @@
       left: 0 !important;
       right: 0 !important;
       height: 52px !important;
-      z-index: 999999 !important;
+      z-index: 99999 !important;
       align-items: center !important;
       justify-content: space-between !important;
       padding: 0 12px !important;
@@ -290,12 +292,12 @@
       overflow-x: auto !important;
       -webkit-overflow-scrolling: touch;
       background: #cbd5e1 !important;
-      z-index: 999990 !important;
+      z-index: 99990 !important;
       padding: 16px !important;
       margin: 0 !important;
       display: block !important;
     }
-    body.teo3div-print-preview .q-v3-zoom-target {
+    body.teo3div-print-preview section[data-card-key="teo3_divisione_significati_colonna"] {
       zoom: 1 !important;
       transform: none !important;
       display: block !important;
@@ -309,7 +311,9 @@
       min-width: 210mm !important;
       max-width: 210mm !important;
       min-height: 297mm !important;
-      margin: 0 auto 24px auto !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      overflow: visible !important;
       background: #ffffff !important;
       padding: 14mm 14mm 14mm 24mm !important;
       position: relative !important;
@@ -352,18 +356,29 @@
     @media print {
       html,
       body,
-      body.teo3div-print-preview {
+      body.teo3div-print-preview,
+      main,
+      #quaderno-main-container,
+      body.teo3div-print-preview main,
+      body.teo3div-print-preview #quaderno-main-container,
+      .foglio-quadretti,
+      .teo3div-card,
+      body.teo3div-print-preview .teo3div-card {
         height: auto !important;
-        min-height: 0 !important;
         overflow: visible !important;
+        max-width: none !important;
+        display: block !important;
+      }
+      html,
+      body,
+      body.teo3div-print-preview {
+        min-height: 0 !important;
         background: #ffffff !important;
       }
       .foglio-quadretti {
         background-image: none !important;
         background: #ffffff !important;
-        height: auto !important;
         min-height: 0 !important;
-        overflow: visible !important;
         box-shadow: none !important;
       }
       main,
@@ -373,21 +388,18 @@
         position: static !important;
         inset: auto !important;
         top: auto !important;
-        overflow: visible !important;
         padding: 0 !important;
         margin: 0 !important;
-        display: block !important;
-        height: auto !important;
         width: 100% !important;
         background: #ffffff !important;
         z-index: auto !important;
       }
-      .q-v3-zoom-target {
+      section[data-card-key="teo3_divisione_significati_colonna"] {
         zoom: 1 !important;
         transform: none !important;
         display: block !important;
         width: 100% !important;
-        max-width: 100% !important;
+        max-width: none !important;
       }
       .no-print,
       .q-no-print,
@@ -403,7 +415,9 @@
       #quaderno-desktop-tabs,
       #arcade-bg-layer,
       #arcade-hud-bar,
-      #arcade-mobile-next-btn {
+      #arcade-mobile-next-btn,
+      section[data-card-key]:not([data-card-key="teo3_divisione_significati_colonna"]),
+      #quaderno-home-screen {
         display: none !important;
       }
       .q-print-only {
@@ -413,7 +427,6 @@
       body.teo3div-print-preview .teo3div-card {
         width: 100% !important;
         min-width: 0 !important;
-        max-width: 100% !important;
         min-height: auto !important;
         margin: 0 !important;
         border: none !important;
@@ -428,6 +441,9 @@
         break-inside: avoid;
         page-break-inside: avoid;
         box-shadow: none !important;
+      }
+      .teo3div-section {
+        margin-bottom: 10px !important;
       }
     }
 </style>
