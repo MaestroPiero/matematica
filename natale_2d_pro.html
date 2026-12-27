@@ -2304,6 +2304,38 @@
       color: #6b241d;
       margin-top: 8px;
     }
+    /* ============================================================
+       MOBILE PORTRAIT: ZOOM A PIENA ALTEZZA + SCORRIMENTO ORIZZONTALE
+       ============================================================ */
+    @media (max-width: 768px) and (orientation: portrait) {
+      #viewport-shell {
+        justify-content: flex-start;
+        align-items: stretch;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+      }
+      #viewport-shell::-webkit-scrollbar {
+        display: none;
+      }
+      .room-stage {
+        height: 100vh;
+        height: 100dvh;
+        width: calc(100vh * 16 / 9);
+        width: calc(100dvh * 16 / 9);
+        min-width: calc(100vh * 16 / 9);
+        min-width: calc(100dvh * 16 / 9);
+        flex: 0 0 auto;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+      .room-interactive {
+        touch-action: pan-x;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3786,6 +3818,38 @@
         }
       }
     });
+
+    // =========================================================================
+    // MOBILE PORTRAIT: POSIZIONAMENTO INIZIALE TUTTO A DESTRA
+    // =========================================================================
+    (() => {
+      const shell = document.getElementById('viewport-shell');
+      if (!shell) return;
+      const portraitMq = window.matchMedia('(max-width: 768px) and (orientation: portrait)');
+      let wasPortrait = portraitMq.matches;
+
+      function alignPortraitRight() {
+        if (!portraitMq.matches) return;
+        shell.scrollLeft = Math.max(0, shell.scrollWidth - shell.clientWidth);
+      }
+
+      if (portraitMq.matches) {
+        requestAnimationFrame(alignPortraitRight);
+        setTimeout(alignPortraitRight, 150);
+      }
+
+      function handleViewportChange() {
+        const isPortrait = portraitMq.matches;
+        if (isPortrait && !wasPortrait) {
+          requestAnimationFrame(alignPortraitRight);
+          setTimeout(alignPortraitRight, 150);
+        }
+        wasPortrait = isPortrait;
+      }
+
+      window.addEventListener('orientationchange', handleViewportChange);
+      window.addEventListener('resize', handleViewportChange);
+    })();
 
     function removeTurnSummary() {
       document.querySelectorAll('.turn-summary-overlay').forEach((el) => el.remove());
