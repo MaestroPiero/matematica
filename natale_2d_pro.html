@@ -213,7 +213,7 @@
       backdrop-filter: blur(8px);
       color: #fff4dc;
       font-size: clamp(16px, 1.55vw, 20px);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -593,6 +593,149 @@
     }
     .game-pack.pack-unlocked img {
       filter: brightness(1.04) contrast(1.04) drop-shadow(0 0 10px rgba(255, 214, 96, 0.82)) drop-shadow(0 0 4px rgba(255, 244, 180, 0.9));
+    }
+    .game-pack.pack-finale-invite {
+      animation: packInviteWobble 2.2s ease-in-out infinite;
+      transform-origin: center bottom;
+      z-index: 20 !important;
+    }
+    .game-pack.pack-finale-invite img {
+      animation: packInviteGlow 1.9s ease-in-out infinite;
+    }
+    .game-pack.pack-finale-invite[data-game="puzzle"],
+    .game-pack.pack-finale-invite[data-game="puzzle"] img  { animation-delay: 0s; }
+    .game-pack.pack-finale-invite[data-game="whack"],
+    .game-pack.pack-finale-invite[data-game="whack"] img   { animation-delay: 0.28s; }
+    .game-pack.pack-finale-invite[data-game="surgery"],
+    .game-pack.pack-finale-invite[data-game="surgery"] img { animation-delay: 0.56s; }
+    .game-pack.pack-finale-invite[data-game="guess"],
+    .game-pack.pack-finale-invite[data-game="guess"] img   { animation-delay: 0.84s; }
+    .game-pack.pack-finale-invite[data-game="baby"],
+    .game-pack.pack-finale-invite[data-game="baby"] img    { animation-delay: 1.12s; }
+    .game-pack.pack-finale-invite[data-game="dress"],
+    .game-pack.pack-finale-invite[data-game="dress"] img   { animation-delay: 1.40s; }
+    .game-pack.pack-finale-invite:hover,
+    .game-pack.pack-finale-invite:focus-visible {
+      animation: none;
+    }
+    @keyframes packInviteWobble {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25%      { transform: translateY(-3px) rotate(-2.2deg) scale(1.025); }
+      50%      { transform: translateY(0) rotate(0deg) scale(1.01); }
+      75%      { transform: translateY(-3px) rotate(2.2deg) scale(1.025); }
+    }
+    @keyframes packInviteGlow {
+      0%, 100% {
+        filter: brightness(1.03) contrast(1.04)
+          drop-shadow(0 0 8px rgba(255, 214, 96, 0.72))
+          drop-shadow(0 0 3px rgba(255, 244, 180, 0.8));
+      }
+      50% {
+        filter: brightness(1.13) contrast(1.06)
+          drop-shadow(0 0 18px rgba(255, 214, 70, 1))
+          drop-shadow(0 0 8px rgba(255, 250, 205, 0.98));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .game-pack.pack-finale-invite {
+        animation: none;
+      }
+      .game-pack.pack-finale-invite img {
+        animation: none;
+        filter: brightness(1.08) contrast(1.05) drop-shadow(0 0 14px rgba(255, 214, 80, 0.95)) drop-shadow(0 0 6px rgba(255, 248, 200, 0.95));
+      }
+    }
+    .game-pack.pack-finale-chosen img {
+      filter: brightness(1.08) contrast(1.05) drop-shadow(0 0 14px rgba(255, 220, 100, 0.95)) drop-shadow(0 0 6px rgba(255, 248, 200, 0.95));
+    }
+    .game-pack.pack-finale-locked {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.55) brightness(0.8);
+    }
+    .game-pack.pack-finale-locked:hover,
+    .game-pack.pack-finale-locked:focus-visible {
+      transform: none;
+      filter: grayscale(0.55) brightness(0.8);
+    }
+
+    /* Banner Gran Finale "Premio Finale Unico" (sempre centrato sopra la stanza) */
+    #finale-banner {
+      position: fixed;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      width: min(680px, calc(100vw - 20px));
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 250, 238, 0.97), rgba(246, 231, 204, 0.95));
+      border: 2.5px solid #d4a147;
+      box-shadow: 0 14px 36px rgba(8, 3, 1, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #341f12;
+      font-family: var(--font-display);
+      animation: modalRise 0.28s cubic-bezier(0.22, 1.18, 0.36, 1);
+    }
+    #finale-banner.show {
+      display: flex;
+    }
+    #finale-banner.awaiting-pack {
+      justify-content: center;
+    }
+    #finale-banner.awaiting-pack .finale-banner-text {
+      text-align: center;
+    }
+    #finale-banner.awaiting-pack #finale-banner-finish-btn {
+      display: none !important;
+    }
+    .finale-banner-text {
+      flex: 1 1 auto;
+      font-size: 0.92rem;
+      line-height: 1.32;
+      font-weight: 600;
+      color: #4a2a16;
+      text-align: left;
+    }
+    .finale-banner-text strong {
+      color: #8c1922;
+      font-weight: 700;
+    }
+    .finale-banner-cta {
+      margin-top: 3px;
+      color: #8c1922;
+      font-size: 0.96rem;
+    }
+    .finale-banner-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      padding: 8px 13px;
+    }
+    @media (max-width: 640px) {
+      #finale-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 16px;
+      }
+      .finale-banner-text {
+        font-size: 0.82rem;
+        text-align: center;
+      }
+      .finale-banner-cta {
+        font-size: 0.84rem;
+      }
+      .finale-banner-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 7px 12px;
+        font-size: 0.82rem;
+      }
     }
 
     /* Particelle / scintille DOM nella stanza */
@@ -2434,7 +2577,14 @@
       </div>
 
       <div class="cinema-vignette" aria-hidden="true"></div>
+      <button type="button" id="test-mode-btn" title="Modalità Test (sblocca tutti i pacchi)" aria-label="Modalità Test" style="display: none;">🧪</button>
     </main>
+  </div>
+
+  <!-- Banner Premio Finale Unico (fuori da .room-stage così resta centrato su mobile portrait) -->
+  <div id="finale-banner" role="status" aria-live="polite">
+    <div class="finale-banner-text" id="finale-banner-text"></div>
+    <button type="button" class="btn-gold finale-banner-btn" id="finale-banner-finish-btn" hidden>🏁 Concludi la sfida</button>
   </div>
 
   <!-- Martello morbido SVG fluido per "Colpisci il Maestro" -->
@@ -2548,6 +2698,13 @@
 
     const state = {
       testMode: false,
+      singlePackMode: false,
+      finaleStars: 0,
+      finaleSeconds: 0,
+      finaleMoves: 0,
+      packConsumed: false,
+      chosenPackGame: null,
+      finaleCompleted: false,
       activeGame: null,
       pendingGame: null,
       unlocked: { puzzle: 0, whack: 0, surgery: 0, guess: 0, baby: 0, dress: 0 },
@@ -3625,21 +3782,235 @@
     let autoReturnTimer = null;
 
     const testBtn = document.getElementById('test-mode-btn');
+    function isTestQueryEnabled() {
+      try {
+        if (new URLSearchParams(window.location.search).get('test') === '1') return true;
+      } catch {}
+      try {
+        if (window.top && window.top !== window && new URLSearchParams(window.top.location.search).get('test') === '1') return true;
+      } catch {}
+      try {
+        if (window.parent && window.parent !== window && window.parent !== window.top && new URLSearchParams(window.parent.location.search).get('test') === '1') return true;
+      } catch {}
+      return false;
+    }
+    const TEST_MODE_ALLOWED = isTestQueryEnabled();
+    if (testBtn) {
+      testBtn.style.display = TEST_MODE_ALLOWED ? 'flex' : 'none';
+    }
+    const finaleBannerEl = document.getElementById('finale-banner');
+    const finaleBannerTextEl = document.getElementById('finale-banner-text');
+    const finaleBannerFinishBtn = document.getElementById('finale-banner-finish-btn');
+
+    function formatBannerDuration(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      if (s < 60) return `${s} sec`;
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m} min ${String(r).padStart(2, '0')} sec`;
+    }
+
+    function formatTimerClock(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateFinaleBanner() {
+      if (!finaleBannerEl || !finaleBannerTextEl) return;
+      if (!state.singlePackMode) {
+        finaleBannerEl.classList.remove('show', 'awaiting-pack');
+        if (finaleBannerFinishBtn) {
+          finaleBannerFinishBtn.hidden = true;
+          finaleBannerFinishBtn.style.display = 'none';
+        }
+        return;
+      }
+      if (!state.packConsumed) {
+        finaleBannerEl.classList.add('awaiting-pack');
+        if (finaleBannerFinishBtn) {
+          finaleBannerFinishBtn.hidden = true;
+          finaleBannerFinishBtn.style.display = 'none';
+        }
+        finaleBannerTextEl.innerHTML =
+          `<div>🎉 Hai vinto <strong>${state.finaleStars} ⭐</strong> (<strong>${formatBannerDuration(state.finaleSeconds)}</strong> di gioco, oppure <strong>${state.finaleMoves} mosse</strong> al Puzzle)!</div>` +
+          `<div class="finale-banner-cta">👇 <strong>Tocca uno dei 6 pacchi regalo qui sotto</strong> per aprire il tuo premio!</div>`;
+      } else {
+        finaleBannerEl.classList.remove('awaiting-pack');
+        if (finaleBannerFinishBtn) {
+          finaleBannerFinishBtn.hidden = false;
+          finaleBannerFinishBtn.style.display = '';
+        }
+        const chosen = GAMES[state.chosenPackGame];
+        const rem = state.chosenPackGame ? (state.unlocked[state.chosenPackGame] || 0) : 0;
+        if (chosen && rem > 0) {
+          finaleBannerTextEl.innerHTML =
+            `Pacco scelto: <strong>${chosen.icon} ${chosen.title}</strong> · ` +
+            `Puoi continuare il tuo gioco o concludere la sfida!`;
+        } else if (chosen) {
+          finaleBannerTextEl.innerHTML =
+            `Hai completato <strong>${chosen.icon} ${chosen.title}</strong>! ` +
+            `Premi <strong>🏁 Concludi la sfida</strong> per medaglia e fototessere!`;
+        }
+      }
+      finaleBannerEl.classList.add('show');
+    }
+
+    function notifyParentMessage(payload) {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(payload, '*');
+        }
+      } catch {}
+    }
+
+    function notifyPhotoCaptured(dataUrl, label) {
+      if (!dataUrl || typeof dataUrl !== 'string') return;
+      const payload = {
+        type: 'NATALE_PHOTO_CAPTURED',
+        dataUrl,
+        label: label || 'Il Magico Natale del Maestro',
+        game: state.activeGame || state.chosenPackGame || null,
+        timestamp: Date.now()
+      };
+      const bridge = window.NATALE_2D_BRIDGE;
+      if (bridge && typeof bridge.onPhotoCaptured === 'function') {
+        try { bridge.onPhotoCaptured(dataUrl, payload); } catch {}
+      }
+      notifyParentMessage(payload);
+    }
+
+    function captureActiveCanvasSnapshot() {
+      try {
+        const opCanvas = document.getElementById('op-canvas');
+        if (opCanvas && opCanvas.width > 0 && opCanvas.height > 0) {
+          const url = opCanvas.toDataURL('image/jpeg', 0.72);
+          if (url && url.startsWith('data:image/')) {
+            notifyPhotoCaptured(url, 'Opera il Maestro');
+            return url;
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    function finishFinaleSession(detail = {}) {
+      if (state.finaleCompleted) return null;
+      state.finaleCompleted = true;
+      clearTimeout(autoReturnTimer);
+      autoReturnTimer = null;
+      clearInterval(state.timerId);
+      state.timerId = null;
+
+      captureActiveCanvasSnapshot();
+
+      const payload = {
+        type: 'NATALE_FINALE_COMPLETED',
+        game: detail.game || state.chosenPackGame || state.activeGame || null,
+        stars: state.finaleStars,
+        seconds: state.finaleSeconds,
+        moves: state.finaleMoves,
+        reason: detail.reason || 'completed',
+        scoreText: detail.scoreText || '',
+        timestamp: Date.now()
+      };
+
+      document.getElementById('polaroid-modal').classList.remove('open');
+      document.getElementById('math-modal').classList.remove('open');
+      if (document.getElementById('game-modal').classList.contains('open')) {
+        closeGameModal();
+      }
+      if (finaleBannerEl) finaleBannerEl.classList.remove('show');
+
+      const bridge = window.NATALE_2D_BRIDGE;
+      if (bridge && typeof bridge.onFinaleCompleted === 'function') {
+        try { bridge.onFinaleCompleted(payload); } catch {}
+      }
+      notifyParentMessage(payload);
+      return payload;
+    }
+
+    if (finaleBannerFinishBtn) {
+      finaleBannerFinishBtn.addEventListener('click', () => {
+        if (!state.packConsumed) return;
+        finishFinaleSession({ reason: 'banner_finish' });
+      });
+    }
+
     function updateUnlockedPacks() {
       document.querySelectorAll('.game-pack').forEach((btn) => {
         const key = btn.dataset.game;
-        btn.classList.toggle('pack-unlocked', state.testMode || (state.unlocked[key] || 0) > 0);
+        if (state.singlePackMode) {
+          const isChosen = state.packConsumed && key === state.chosenPackGame;
+          const isLocked = state.packConsumed && key !== state.chosenPackGame;
+          btn.classList.toggle('pack-unlocked', !state.packConsumed || isChosen);
+          btn.classList.toggle('pack-finale-invite', !state.packConsumed);
+          btn.classList.toggle('pack-finale-chosen', isChosen);
+          btn.classList.toggle('pack-finale-locked', isLocked);
+        } else {
+          btn.classList.toggle('pack-unlocked', state.testMode || (state.unlocked[key] || 0) > 0);
+          btn.classList.remove('pack-finale-invite', 'pack-finale-chosen', 'pack-finale-locked');
+        }
       });
     }
 
     if (testBtn) {
       testBtn.addEventListener('click', () => {
+        if (!TEST_MODE_ALLOWED || state.singlePackMode) return;
         state.testMode = !state.testMode;
         testBtn.classList.toggle('active', state.testMode);
         updateUnlockedPacks();
         SFX.chime();
         showToast(state.testMode ? '🧪 Modalità test attiva: tutti i pacchi sbloccati!' : '🔒 Modalità sfida riattivata');
       });
+    }
+
+    function startGrandFinale(opts = {}) {
+      const stars = Math.max(0, Math.round(Number(opts.stars) || 0));
+      const seconds = (typeof opts.seconds === 'number' && Number.isFinite(opts.seconds))
+        ? Math.max(0, Math.round(opts.seconds))
+        : (stars > 0 ? Math.max(30, Math.round(stars * 0.6)) : 0);
+      const moves = (typeof opts.moves === 'number' && Number.isFinite(opts.moves))
+        ? Math.max(0, Math.round(opts.moves))
+        : (stars > 0 ? Math.max(30, Math.round(stars * 0.6)) : 0);
+
+      state.singlePackMode = true;
+      state.testMode = false;
+      state.packConsumed = false;
+      state.chosenPackGame = null;
+      state.finaleCompleted = false;
+      state.finaleStars = stars;
+      state.finaleSeconds = seconds;
+      state.finaleMoves = moves;
+      state.savedProgress = { puzzle: null, whack: null, surgery: null, guess: null, baby: null, dress: null };
+
+      GAME_ORDER.forEach((k) => {
+        state.unlocked[k] = GAMES[k].mode === 'moves' ? moves : seconds;
+      });
+
+      if (testBtn) {
+        testBtn.classList.remove('active');
+        testBtn.style.display = 'none';
+      }
+      document.getElementById('polaroid-modal').classList.remove('open');
+      document.getElementById('math-modal').classList.remove('open');
+      if (document.getElementById('game-modal').classList.contains('open')) {
+        closeGameModal();
+      }
+
+      updateUnlockedPacks();
+      updateFinaleBanner();
+      SFX.fanfare();
+
+      return {
+        ok: true,
+        singlePackMode: true,
+        stars,
+        seconds,
+        moves,
+        credits: { ...state.unlocked }
+      };
     }
 
     function openQuadernoGate(gameKey) {
@@ -3686,6 +4057,9 @@
     }
 
     function grantReward(opts = {}) {
+      if (opts && opts.singlePackMode === true) {
+        return startGrandFinale(opts);
+      }
       const { correct, total, minutes, moves, unlockNew, game } = opts || {};
       let addedSeconds;
       if (typeof minutes === 'number' && Number.isFinite(minutes)) {
@@ -3758,14 +4132,28 @@
 
     window.NATALE_2D_BRIDGE = {
       grantReward,
+      startGrandFinale,
+      finishFinaleSession,
       onReturnToExercises: null,
+      onFinaleCompleted: null,
+      onPhotoCaptured: null,
+      onPackChosen: null,
       returnToExercises,
       getState: () => ({
         testMode: state.testMode,
+        singlePackMode: state.singlePackMode,
+        finaleStars: state.finaleStars,
+        finaleSeconds: state.finaleSeconds,
+        finaleMoves: state.finaleMoves,
+        packConsumed: state.packConsumed,
+        chosenPackGame: state.chosenPackGame,
+        timeLeft: state.timeLeft,
         activeGame: state.activeGame,
         unlocked: { ...state.unlocked }
       }),
       setTestMode: (enabled) => {
+        if (state.singlePackMode) return;
+        if (enabled && !TEST_MODE_ALLOWED) return;
         state.testMode = !!enabled;
         if (testBtn) testBtn.classList.toggle('active', state.testMode);
         updateUnlockedPacks();
@@ -3775,8 +4163,14 @@
     window.addEventListener('message', (e) => {
       const data = e && e.data;
       if (!data || typeof data !== 'object') return;
-      if (data.type === 'NATALE_GRANT_REWARD') {
-        window.NATALE_2D_BRIDGE.grantReward(data);
+      if (data.type === 'NATALE_START_FINALE') {
+        window.NATALE_2D_BRIDGE.startGrandFinale(data);
+      } else if (data.type === 'NATALE_GRANT_REWARD') {
+        if (data.singlePackMode === true) {
+          window.NATALE_2D_BRIDGE.startGrandFinale(data);
+        } else {
+          window.NATALE_2D_BRIDGE.grantReward(data);
+        }
       }
     });
 
@@ -3788,6 +4182,46 @@
     document.querySelectorAll('.game-pack').forEach((btn) => {
       btn.addEventListener('click', () => {
         const gameKey = btn.dataset.game;
+        if (state.singlePackMode) {
+          if (!state.packConsumed) {
+            state.packConsumed = true;
+            state.chosenPackGame = gameKey;
+            GAME_ORDER.forEach((k) => {
+              if (k !== gameKey) {
+                state.unlocked[k] = 0;
+              } else {
+                state.unlocked[k] = GAMES[k].mode === 'moves' ? state.finaleMoves : state.finaleSeconds;
+              }
+            });
+            updateUnlockedPacks();
+            updateFinaleBanner();
+            const gDef = GAMES[gameKey];
+            const chosenPayload = {
+              type: 'NATALE_PACK_CHOSEN',
+              game: gameKey,
+              title: gDef ? gDef.title : gameKey,
+              icon: gDef ? gDef.icon : '🎁',
+              seconds: state.finaleSeconds,
+              moves: state.finaleMoves,
+              stars: state.finaleStars,
+              timestamp: Date.now()
+            };
+            const bridge = window.NATALE_2D_BRIDGE;
+            if (bridge && typeof bridge.onPackChosen === 'function') {
+              try { bridge.onPackChosen(chosenPayload); } catch {}
+            }
+            notifyParentMessage(chosenPayload);
+            SFX.pop();
+            launchGame(gameKey);
+          } else if (gameKey === state.chosenPackGame && (state.unlocked[gameKey] || 0) > 0) {
+            SFX.pop();
+            launchGame(gameKey);
+          } else {
+            SFX.chime();
+            showToast('🎁 Hai già scelto il tuo pacco regalo per questa sfida! Clicca "🏁 Concludi la sfida" quando hai finito.');
+          }
+          return;
+        }
         if (state.testMode || state.unlocked[gameKey] > 0) {
           SFX.pop();
           launchGame(gameKey);
@@ -3870,6 +4304,13 @@
       const modal = document.querySelector('#game-modal .parchment-modal');
       if (!modal) return;
 
+      const isSingleFinale = !!state.singlePackMode;
+      const canReplay = !!(completed && onReplay && (!isSingleFinale || (!expired && (state.unlocked[currentGameKey] || 0) > 0)));
+      const effectiveDetail = (isSingleFinale && expired)
+        ? 'Hai giocato tutto il tuo premio natalizio! Stiamo preparando medaglia e fototessere!'
+        : detailText;
+      const backLabel = isSingleFinale ? '🏁 Concludi la sfida' : '↩ Torna alle operazioni';
+
       const overlay = document.createElement('div');
       overlay.className = 'turn-summary-overlay';
       overlay.innerHTML = `
@@ -3877,16 +4318,24 @@
           <div class="ts-icon">${icon}</div>
           <h3 class="ts-headline">${headline}</h3>
           ${scoreText ? `<div class="ts-score">${scoreText}</div>` : ''}
-          <p class="ts-detail">${detailText}</p>
+          <p class="ts-detail">${effectiveDetail}</p>
           <div class="ts-actions">
-            ${completed && onReplay ? `<button type="button" class="btn-soft" id="ts-replay-btn">🔄 Nuova Partita</button>` : ''}
-            <button type="button" class="btn-gold" id="ts-back-btn">↩ Torna alle operazioni</button>
+            ${canReplay ? `<button type="button" class="btn-soft" id="ts-replay-btn">🔄 Nuova Partita</button>` : ''}
+            <button type="button" class="btn-gold" id="ts-back-btn">${backLabel}</button>
           </div>
         </div>
       `;
       modal.appendChild(overlay);
       overlay.querySelector('#ts-back-btn').addEventListener('click', () => {
-        returnToExercises({ reason: expired ? 'expired' : 'summary_back', game: currentGameKey });
+        if (isSingleFinale) {
+          finishFinaleSession({
+            reason: expired ? 'expired' : 'summary_finish',
+            game: currentGameKey,
+            scoreText
+          });
+        } else {
+          returnToExercises({ reason: expired ? 'expired' : 'summary_back', game: currentGameKey });
+        }
       });
       const repBtn = overlay.querySelector('#ts-replay-btn');
       if (repBtn && onReplay) {
@@ -3900,14 +4349,20 @@
       }
 
       const bridge = window.NATALE_2D_BRIDGE;
-      const shouldAutoReturn = expired && (
-        (window.parent && window.parent !== window) ||
-        (bridge && typeof bridge.onReturnToExercises === 'function')
-      );
-      if (shouldAutoReturn) {
+      if (isSingleFinale && expired) {
         autoReturnTimer = setTimeout(() => {
-          returnToExercises({ reason: 'expired', game: currentGameKey });
-        }, 2800);
+          finishFinaleSession({ reason: 'expired', game: currentGameKey, scoreText });
+        }, 2200);
+      } else {
+        const shouldAutoReturn = expired && (
+          (window.parent && window.parent !== window) ||
+          (bridge && typeof bridge.onReturnToExercises === 'function')
+        );
+        if (shouldAutoReturn) {
+          autoReturnTimer = setTimeout(() => {
+            returnToExercises({ reason: 'expired', game: currentGameKey });
+          }, 2800);
+        }
       }
     }
 
@@ -3932,6 +4387,7 @@
       document.getElementById('game-body').innerHTML = '';
       document.getElementById('game-hud').innerHTML = '';
       updateUnlockedPacks();
+      if (state.singlePackMode) updateFinaleBanner();
     }
 
     function launchGame(gameKey) {
@@ -3946,6 +4402,19 @@
       gm.classList.toggle('wide-guess', gameKey === 'guess');
       gm.classList.add('open');
 
+      if (state.singlePackMode) {
+        const finBtn = document.createElement('button');
+        finBtn.type = 'button';
+        finBtn.className = 'btn-gold';
+        finBtn.style.cssText = 'padding:5px 10px;font-size:0.78rem;border-radius:999px;';
+        finBtn.textContent = '🏁 Concludi';
+        finBtn.title = 'Concludi la sfida';
+        finBtn.addEventListener('click', () => {
+          finishFinaleSession({ reason: 'hud_finish', game: gameKey });
+        });
+        hud.appendChild(finBtn);
+      }
+
       if (gameKey === 'puzzle')  return initPuzzle(hud, body);
       if (gameKey === 'whack')   return initWhack(hud, body);
       if (gameKey === 'surgery') return initSurgery(hud, body);
@@ -3958,7 +4427,7 @@
       state.timeLeft = state.testMode ? 60 : (state.unlocked[gameKey] || 60);
       const pill = document.createElement('span');
       pill.className = 'hud-pill';
-      pill.textContent = state.testMode ? '🧪 Libero' : `⏱️ ${state.timeLeft}s`;
+      pill.textContent = state.testMode ? '🧪 Libero' : `⏱️ ${formatTimerClock(state.timeLeft)}`;
       hudEl.appendChild(pill);
 
       clearInterval(state.timerId);
@@ -3970,7 +4439,7 @@
         }
         state.timeLeft--;
         state.unlocked[gameKey] = Math.max(0, state.timeLeft);
-        pill.textContent = `⏱️ ${state.timeLeft}s`;
+        pill.textContent = `⏱️ ${formatTimerClock(state.timeLeft)}`;
         pill.classList.toggle('warn', state.timeLeft <= 10);
         if (onTick) onTick(state.timeLeft);
         if (state.timeLeft <= 0) {
@@ -4274,8 +4743,10 @@
             detailText: `Hai risolto il puzzle in ${movesUsed} mosse! Bravissimo!`,
             completed: true,
             onReplay: () => {
-              movesLeft = 80;
-              if (!state.testMode) state.unlocked.puzzle = 80;
+              if (!state.singlePackMode) {
+                movesLeft = 80;
+                if (!state.testMode) state.unlocked.puzzle = 80;
+              }
               shuffleBoard(false);
             }
           });
@@ -5363,6 +5834,9 @@
         const li = secretIdx % 16;
         const col = li % 4;
         const row = Math.floor(li / 4);
+        const isSingleFinale = !!state.singlePackMode;
+        const hideNewBtn = isSingleFinale && (expired || (state.unlocked.guess || 0) <= 0);
+        const backBtnLabel = isSingleFinale ? '🏁 Concludi la sfida' : '↩ Torna alle operazioni';
         resultBox.innerHTML = `
           <div class="guess-result-top">
             <div class="guess-result-thumb" id="guess-result-thumb"></div>
@@ -5372,38 +5846,60 @@
             </div>
           </div>
           <div class="guess-result-actions">
-            <button type="button" class="btn-soft" id="gr-new-btn">🔄 Nuova Partita</button>
-            <button type="button" class="btn-gold" id="gr-back-btn">↩ Torna alle operazioni</button>
+            ${hideNewBtn ? '' : '<button type="button" class="btn-soft" id="gr-new-btn">🔄 Nuova Partita</button>'}
+            <button type="button" class="btn-gold" id="gr-back-btn">${backBtnLabel}</button>
           </div>
         `;
         const thumb = resultBox.querySelector('#guess-result-thumb');
         applySpriteBg(thumb, isB ? 'indovina_maestri_B.jpeg' : 'indovina_maestri_A.jpeg', 4, 4, col, row, true);
         resultBox.classList.add('show');
 
-        resultBox.querySelector('#gr-new-btn').addEventListener('click', () => {
-          clearTimeout(autoReturnTimer);
-          autoReturnTimer = null;
-          resetRound();
-        });
-        resultBox.querySelector('#gr-back-btn').addEventListener('click', () => {
-          returnToExercises({
-            reason: expired ? 'expired' : 'guess_ended',
-            game: 'guess',
-            won,
-            secretNumber: secretIdx + 1
+        const grNewBtn = resultBox.querySelector('#gr-new-btn');
+        if (grNewBtn) {
+          grNewBtn.addEventListener('click', () => {
+            clearTimeout(autoReturnTimer);
+            autoReturnTimer = null;
+            resetRound();
           });
+        }
+        resultBox.querySelector('#gr-back-btn').addEventListener('click', () => {
+          if (isSingleFinale) {
+            finishFinaleSession({
+              reason: expired ? 'expired' : 'guess_finish',
+              game: 'guess',
+              scoreText: `⭐ ${pts} punti`
+            });
+          } else {
+            returnToExercises({
+              reason: expired ? 'expired' : 'guess_ended',
+              game: 'guess',
+              won,
+              secretNumber: secretIdx + 1
+            });
+          }
         });
 
         const bridge = window.NATALE_2D_BRIDGE;
-        const shouldAutoReturn = expired && (
-          (window.parent && window.parent !== window) ||
-          (bridge && typeof bridge.onReturnToExercises === 'function')
-        );
-        if (shouldAutoReturn) {
+        if (isSingleFinale && expired) {
           clearTimeout(autoReturnTimer);
           autoReturnTimer = setTimeout(() => {
-            returnToExercises({ reason: 'expired', game: 'guess', won: false, secretNumber: secretIdx + 1 });
-          }, 2800);
+            finishFinaleSession({
+              reason: 'expired',
+              game: 'guess',
+              scoreText: `⭐ ${pts} punti`
+            });
+          }, 2200);
+        } else {
+          const shouldAutoReturn = expired && (
+            (window.parent && window.parent !== window) ||
+            (bridge && typeof bridge.onReturnToExercises === 'function')
+          );
+          if (shouldAutoReturn) {
+            clearTimeout(autoReturnTimer);
+            autoReturnTimer = setTimeout(() => {
+              returnToExercises({ reason: 'expired', game: 'guess', won: false, secretNumber: secretIdx + 1 });
+            }, 2800);
+          }
         }
       }
 
@@ -6528,6 +7024,7 @@
         lastPolaroidDataUrl = dataUrl;
 
         if (dataUrl) {
+          notifyPhotoCaptured(dataUrl, 'Vesti il Maestro');
           previewImg.src = dataUrl;
           previewImg.style.display = 'block';
           cv.style.display = 'none';
